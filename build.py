@@ -93,6 +93,18 @@ def render_radio():
     return f'<section class="radio"><h3>Listen &amp; watch live</h3>{buttons}</section>'
 
 
+def render_official_sources():
+    sources = CONFIG.get("official_sources", [])
+    if not sources:
+        return ""
+    links = "".join(
+        f'<a class="official-source" href="{esc(s["url"])}" target="_blank" rel="noopener">'
+        f'<b>{esc(s["name"])}</b><small>{esc(s.get("label", "Official source"))}</small></a>'
+        for s in sources
+    )
+    return f'<section class="official-sources"><div class="official-heading"><h3>Official team sources</h3><span>Direct from the teams</span></div><div class="official-grid">{links}</div></section>'
+
+
 def slugify(value):
     return re.sub(r"[^a-z0-9]+", "-", str(value).lower()).strip("-") or "story"
 
@@ -167,6 +179,7 @@ def render(items, articles):
     return (template.replace("{{TITLE}}", esc(CONFIG["site_title"]))
         .replace("{{TAGLINE}}", esc(CONFIG["tagline"]))
         .replace("{{BUTTONS}}", buttons).replace("{{RADIO}}", render_radio())
+        .replace("{{OFFICIAL_SOURCES}}", render_official_sources())
         .replace("{{SCORES}}", scores_html).replace("{{GAMEDAY}}", gameday_html)
         .replace("{{CARDS}}", cards or '<p class="empty">No headlines found right now. Check back soon.</p>')
         .replace("{{ORIGINALS}}", originals).replace("{{UPDATED}}", updated))
