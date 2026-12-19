@@ -5,13 +5,6 @@ a{color:inherit}a:hover{color:var(--red)}.site-header{background:var(--navy);col
 
 .official-sources{max-width:1120px;margin:18px auto 0;padding:0 18px}.official-heading{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}.official-heading h3{margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.official-heading span{font-size:.75rem;color:var(--muted)}.official-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.official-source{display:flex;flex-direction:column;gap:2px;padding:9px 11px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-decoration:none}.official-source b{font-size:.86rem}.official-source small{font-size:.72rem;color:var(--muted)}
 
-/* Official source cards: explicit card treatment */
-.official-sources .official-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))!important;gap:10px!important}
-.official-sources .official-grid a.official-source{display:flex!important;flex-direction:column!important;gap:3px!important;padding:12px 14px!important;background:var(--card,#fff)!important;border:1px solid var(--line,#d8dee8)!important;border-radius:9px!important;text-decoration:none!important;min-height:58px}
-.official-sources .official-grid a.official-source:hover{border-color:var(--red,#c62828)!important;transform:translateY(-1px)}
-.official-sources .official-grid a.official-source b{display:block!important;font-size:.9rem!important;color:var(--ink,#172033)!important}
-.official-sources .official-grid a.official-source small{display:block!important;font-size:.74rem!important;color:var(--muted,#687386)!important}
-
 /* Team marks in official source cards */
 .official-sources .official-grid a.official-source{align-items:center;text-align:center;justify-content:flex-start;min-height:142px;padding:12px 10px}
 .official-logo{height:76px;width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:5px}
