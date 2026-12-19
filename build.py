@@ -99,7 +99,9 @@ def render_official_sources():
         return ""
     links = "".join(
         f'<a class="official-source" href="{esc(s["url"])}" target="_blank" rel="noopener">'
-        f'<b>{esc(s["name"])}</b><small>{esc(s.get("label", "Official source"))}</small></a>'
+        f'<span class="official-logo">'
+        + (f'<img src="{esc(s["logo"])}" alt="{esc(s["name"])} logo" loading="lazy">' if s.get("logo") else f'<span class="official-monogram" aria-hidden="true">DC</span>')
+        + f'</span><b>{esc(s["name"])}</b><small>{esc(s.get("label", "Official source"))}</small></a>'
         for s in sources
     )
     return f'<section class="official-sources"><div class="official-heading"><h3>Official team sources</h3><span>Direct from the teams</span></div><div class="official-grid">{links}</div></section>'
