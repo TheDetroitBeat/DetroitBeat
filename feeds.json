@@ -214,5 +214,61 @@
       "verb": "Watch",
       "gameday_label": "Watch: PWHL YouTube & The Spot"
     }
+  ],
+  "official_sources": [
+    {
+      "team": "Lions",
+      "name": "Detroit Lions",
+      "label": "Official team news",
+      "url": "https://www.detroitlions.com/news/"
+    },
+    {
+      "team": "Tigers",
+      "name": "Detroit Tigers",
+      "label": "Official team news",
+      "url": "https://www.mlb.com/tigers/news"
+    },
+    {
+      "team": "Pistons",
+      "name": "Detroit Pistons",
+      "label": "Official team news",
+      "url": "https://www.nba.com/pistons/news"
+    },
+    {
+      "team": "Red Wings",
+      "name": "Detroit Red Wings",
+      "label": "Official team news",
+      "url": "https://www.nhl.com/redwings/news/"
+    },
+    {
+      "team": "Detroit Clutch",
+      "name": "Detroit Clutch",
+      "label": "Official PWHL team news",
+      "url": "https://www.thepwhl.com/en/teams/detroit-clutch/news"
+    },
+    {
+      "team": "Michigan",
+      "name": "Michigan Wolverines",
+      "label": "Official athletics news",
+      "url": "https://mgoblue.com/sports/athletic-news"
+    },
+    {
+      "team": "Michigan State",
+      "name": "Michigan State Spartans",
+      "label": "Official athletics news",
+      "url": "https://msuspartans.com/news"
+    },
+    {
+      "team": "Western Michigan",
+      "name": "Western Michigan Broncos",
+      "label": "Official athletics news",
+      "url": "https://wmubroncos.com/news"
+    },
+    {
+      "team": "Central Michigan",
+      "name": "Central Michigan Chippewas",
+      "label": "Official athletics news",
+      "url": "https://cmuchippewas.com/news"
+    }
   ]
 }
