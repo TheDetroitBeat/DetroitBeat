@@ -1,15 +1,12 @@
 backend:
-  name: github
-  repo: YOUR_GITHUB_USERNAME/detroit-beat
+  name: turbo-github
+  turbo_site_id: f3da0e97-dc5a-4867-9981-e4db066d1d1c
   branch: main
-  # Configure a GitHub OAuth provider and set its URL here before inviting staff.
-  # Example: base_url: https://YOUR-OAUTH-SERVICE.example.com
-  # auth_endpoint: auth
 publish_mode: editorial_workflow
 media_folder: "content/uploads"
 public_folder: "../content/uploads"
-site_url: "https://YOUR_GITHUB_USERNAME.github.io/detroit-beat"
-display_url: "https://YOUR_GITHUB_USERNAME.github.io/detroit-beat"
+site_url: "https://thedetroitbeat.github.io/DetroitBeat"
+display_url: "https://thedetroitbeat.github.io/DetroitBeat"
 logo_url: ""
 collections:
   - name: "articles"
