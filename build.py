@@ -100,7 +100,7 @@ def render_official_sources():
     links = "".join(
         f'<a class="official-source" href="{esc(s["url"])}" target="_blank" rel="noopener">'
         f'<span class="official-logo">'
-        + (f'<img src="{esc(s["logo"])}" alt="{esc(s["name"])} logo" loading="lazy">' if s.get("logo") else f'<span class="official-monogram" aria-hidden="true">DC</span>')
+        + (f'<img class="{"clutch-logo" if s["team"] == "Detroit Clutch" else ""}" src="{esc(s["logo"])}" alt="{esc(s["name"])} logo" loading="lazy">' if s.get("logo") else f'<span class="official-monogram" aria-hidden="true">DC</span>')
         + f'</span><b>{esc(s["name"])}</b><small>{esc(s.get("label", "Official source"))}</small></a>'
         for s in sources
     )
