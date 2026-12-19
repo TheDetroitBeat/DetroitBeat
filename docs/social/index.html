@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Social Wire | The Detroit Beat</title>
+<meta name="description" content="Official social posts from Detroit and Michigan sports teams.">
+<link rel="stylesheet" href="../assets/site.css?v=social-wire-1">
+<style>
+.social-wrap{max-width:1200px;margin:0 auto;padding:22px 18px 48px}
+.social-intro{margin:10px 0 22px;color:var(--muted)}
+.social-title{display:flex;align-items:end;justify-content:space-between;gap:12px;border-bottom:3px solid var(--red);padding-bottom:10px}
+.social-title h1{margin:0;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.5rem,4vw,2.2rem)}
+.social-title span{font-size:.75rem;color:var(--muted);font-weight:800;letter-spacing:.12em}
+.social-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.social-filters button{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:8px 13px;font-weight:800;cursor:pointer}
+.social-filters button.active{background:var(--red);border-color:var(--red);color:white}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.social-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.social-card[hidden]{display:none}
+.social-card-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);gap:10px}
+.social-card-head strong{font-size:1rem}
+.social-card-head a{font-size:.78rem;color:var(--muted);font-weight:800;text-decoration:none}
+.social-card-head a:hover{color:var(--red)}
+.social-timeline{padding:8px;min-height:110px}
+.social-timeline .twitter-timeline{display:block;min-height:90px}
+.social-note{font-size:.78rem;color:var(--muted);margin:20px 0 0}
+@media(max-width:520px){.social-wrap{padding-left:12px;padding-right:12px}.social-title{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="site-header"><a href="../" class="brand-image"><img src="../detroit-beat-header.jpg" alt="The Detroit Beat - Michigan Sports" style="display:block;width:100%;max-height:180px;object-fit:contain;margin:0 auto;"></a></header>
+<nav class="mast-nav"><a href="../">Home</a><a href="./">The Social Wire</a><a href="../#scores">Scoreboard</a><a href="../#headlines">Headlines</a><a href="../admin/">Newsroom</a></nav>
+<main class="social-wrap">
+<div class="social-title"><h1>The Social Wire</h1><span>OFFICIAL TEAM POSTS</span></div>
+<p class="social-intro">The latest posts from the teams around Detroit and Michigan. Choose a team to narrow the feed, or browse them all.</p>
+<nav class="social-filters" aria-label="Filter social feeds">
+<button class="active" data-filter="all">All teams</button><button data-filter="pro">Detroit pro</button><button data-filter="college">College</button>
+<button data-filter="lions">Lions</button><button data-filter="tigers">Tigers</button><button data-filter="pistons">Pistons</button><button data-filter="wings">Red Wings</button><button data-filter="clutch">Clutch</button>
+</nav>
+<section class="social-grid">
+<article class="social-card" data-group="pro" data-team="Lions">
+<div class="social-card-head"><strong>Detroit Lions</strong><a href="https://x.com/Lions" target="_blank" rel="noopener">@Lions ↗</a></div>
+<div class="social-timeline"><a class="twitter-timeline" data-height="480" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://twitter.com/Lions?ref_src=twsrc%5Etfw">Posts by @Lions</a></div>
+</article>\n<article class="social-card" data-group="pro" data-team="tigers">
+<div class="social-card-head"><strong>Detroit Tigers</strong><a href="https://x.com/tigers" target="_blank" rel="noopener">@tigers ↗</a></div>
+<div class="social-timeline"><a class="twitter-timeline" data-height="480" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://twitter.com/tigers?ref_src=twsrc%5Etfw">Posts by @tigers</a></div>
+</article>\n<article class="social-card" data-group="pro" data-team="pistons">
+<div class="social-card-head"><strong>Detroit Pistons</strong><a href="https://x.com/DetroitPistons" target="_blank" rel="noopener">@DetroitPistons ↗</a></div>
+<div class="social-timeline"><a class="twitter-timeline" data-height="480" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://twitter.com/DetroitPistons?ref_src=twsrc%5Etfw">Posts by @DetroitPistons</a></div>
+</article>\n<article class="social-card" data-group="pro" data-team="wings">
+<div class="social-card-head"><strong>Detroit Red Wings</strong><a href="https://x.com/DetroitRedWings" target="_blank" rel="noopener">@DetroitRedWings ↗</a></div>
+<div class="social-timeline"><a class="twitter-timeline" data-height="480" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://twitter.com/DetroitRedWings?ref_src=twsrc%5Etfw">Posts by @DetroitRedWings</a></div>
+</article>\n<article class="social-card" data-group="pro" data-team="clutch">
+<div class="social-card-head"><strong>Detroit Clutch</strong><a href="https://x.com/pwhl__detroit" target="_blank" rel="noopener">@pwhl__detroit ↗</a></div>
+<div class="social-timeline"><a class="twitter-timeline" data-height="480" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://twitter.com/pwhl__detroit?ref_src=twsrc%5Etfw">Posts by @pwhl__detroit</a></div>
+</article>\n<article class="social-card" data-group="college" data-team="michigan">
+<div class="social-card-head"><strong>Michigan Wolverines</strong><a href="https://x.com/UMichAthletics" target="_blank" rel="noopener">@UMichAthletics ↗</a></div>
+<div class="social-timeline"><a class="twitter-timeline" data-height="480" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://twitter.com/UMichAthletics?ref_src=twsrc%5Etfw">Posts by @UMichAthletics</a></div>
+</article>\n<article class="social-card" data-group="college" data-team="msu">
+<div class="social-card-head"><strong>Michigan State Spartans</strong><a href="https://x.com/MSU_Athletics" target="_blank" rel="noopener">@MSU_Athletics ↗</a></div>
+<div class="social-timeline"><a class="twitter-timeline" data-height="480" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://twitter.com/MSU_Athletics?ref_src=twsrc%5Etfw">Posts by @MSU_Athletics</a></div>
+</article>\n<article class="social-card" data-group="college" data-team="wmu">
+<div class="social-card-head"><strong>Western Michigan Broncos</strong><a href="https://x.com/WMUAthletics" target="_blank" rel="noopener">@WMUAthletics ↗</a></div>
+<div class="social-timeline"><a class="twitter-timeline" data-height="480" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://twitter.com/WMUAthletics?ref_src=twsrc%5Etfw">Posts by @WMUAthletics</a></div>
+</article>\n<article class="social-card" data-group="college" data-team="cmu">
+<div class="social-card-head"><strong>Central Michigan Chippewas</strong><a href="https://x.com/CMUAthletics" target="_blank" rel="noopener">@CMUAthletics ↗</a></div>
+<div class="social-timeline"><a class="twitter-timeline" data-height="480" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://twitter.com/CMUAthletics?ref_src=twsrc%5Etfw">Posts by @CMUAthletics</a></div>
+</article>
+</section>
+<p class="social-note">Posts are embedded directly from X. If a timeline doesn't load in your browser, use the account link above to view it on X. This page uses public embeds and does not require a paid API.</p>
+</main>
+<footer class="site-footer"><a href="../">The Detroit Beat</a> · Michigan sports, all in one place.</footer>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<script>
+document.querySelector('.social-filters').addEventListener('click',function(e){
+ const b=e.target.closest('button[data-filter]');if(!b)return;
+ document.querySelectorAll('.social-filters button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.social-card').forEach(card=>{
+  const f=b.dataset.filter;
+  card.hidden=!(f==='all'||card.dataset.group===f||card.dataset.team===f);
+ });
+});
+</script>
+</body></html>
