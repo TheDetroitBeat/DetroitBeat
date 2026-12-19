@@ -1,5 +1,9 @@
 name: Build Detroit Beat
 
+concurrency:
+  group: detroit-beat-build
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
   push:
