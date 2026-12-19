@@ -42,8 +42,8 @@ TEAM_PATTERNS = [
     ("Michigan", r"\\bwolverines\\b|\\bu-?m\\b|university of michigan|jim harbaugh|sherrone moore|dusty may"),
     ("Red Wings", r"red wings|dylan larkin|moritz seider|lucas raymond|alex debrincat|patrick kane|simon edvinsson|cam talbot"),
     ("Lions", r"\\blions\\b|jared goff|jahmyr gibbs|amon.?ra st\\.? brown|aiden hutchinson|dan campbell|david montgomery|sam laporta|jameson williams|kerby joseph|jack campbell"),
-    ("Tigers", r"\\btigers\\b|tarik skubal| Riley greene|riley greene|spencer torkelson|kerry carpenter|colt keith|max clark|jack flaherty|jake rogers|aj hinch"),
-    ("Pistons", r"\\bpistons\\b|cade cunningham|jalen duren|jaden ivey|ausar thompson|ron holland|tobias harris|detroit basketball"),
+    ("Tigers", r"\\btigers\\b|tarik skubal|riley greene|riley greene|spencer torkelson|kerry carpenter|colt keith|max clark|jack flaherty|jake rogers|aj hinch"),
+    ("Pistons", r"\\bpistons\\b|cade cunningham|jalen duren|grant williams|jaden ivey|ausar thompson|ron holland|tobias harris|detroit basketball"),
 ]
 
 
