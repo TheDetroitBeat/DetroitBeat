@@ -79,8 +79,8 @@ def fetch_all():
     source_counts, feed_counts, team_counts = {}, {}, {}
     # Cap both the publisher domain and individual feed. Multiple official
     # WMU sport feeds can contribute, without one feed dominating the wire.
-    max_per_source = 18
-    max_per_feed = 8
+    max_per_source = 24
+    max_per_feed = 5
     max_per_team = 24
 
     for feed in CONFIG["feeds"]:
