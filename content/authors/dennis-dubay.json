@@ -2,5 +2,16 @@
   "name": "Dennis DuBay",
   "slug": "dennis-dubay",
   "role": "Editorial Director",
-  "bio": "Coming soon."
+  "teams": [
+    "Teams covered: Detroit Tigers",
+    "Detroit Lions",
+    "Detroit Pistons",
+    "Detroit Red Wings",
+    "Detroit Clutch",
+    "Michigan",
+    "Michigan State",
+    "Western Michigan",
+    "Central Michigan"
+  ],
+  "bio": "Founder and editorial director of The Detroit Beat. Covering Detroit and Michigan sports with opinions, analysis, and a lifelong passion for the teams that make this state tick."
 }
