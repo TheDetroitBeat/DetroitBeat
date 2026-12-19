@@ -37,7 +37,7 @@ def norm_title(title):
 
 
 TEAM_PATTERNS = [
-    ("Detroit Clutch", r"\bclutch\b|\bPWHL\b|detroit.*women.?s hockey"),
+    ("Detroit Clutch", r"\bclutch\b|\bPWHL\b|detroit.*women.?s hockey|hilary knight|jesse compher|daryl watts|hannah bilka|shiann darkangelo|taylor girard|britta curl|sena catterall|gabby jones|kira juodikis|mk o.?brien|akane shiga|vanessa upson|olivia wallin|jessica adolfsson|sydney bard|cayla barnes|mia biotti|casey borgiel|mellissa channell|nina jobst|stephanie markowski|andrea br[aä]ndli|michelle pasiechnyk|alice philbert|manon rh[eé]aume|josh sciba|jimmy howard"),
     ("Michigan State", r"michigan state|\bspartans\b|\bMSU\b|tom izzo|sparty"),
     ("Western Michigan", r"western michigan|\bwm[u]?\b|\bbroncos\b"),
     ("Central Michigan", r"central michigan|\bcmu\b|\bchippewas\b"),
@@ -124,17 +124,17 @@ def _fetch_pwhl_entries(url):
     parser.feed(html_text)
     terms = re.compile(
         r"detroit|clutch|hilary knight|jesse compher|daryl watts|hannah bilka|"
-        r"shiann darkangelo|akane shiga|andrea br[aä]ndli|alice philbert|"
-        r"olivia wallin|britta curl|sena catterall|kira juodikis|gabby jones|"
-        r"mk o.?brien|jessica adolfsson|sydney bard|cayla barnes|"
-        r"mia biotti|casey borgiel|mellissa channell|nina jobst|stephanie markowski",
+        r"shiann darkangelo|taylor girard|britta curl|sena catterall|gabby jones|"
+        r"kira juodikis|mk o.?brien|akane shiga|vanessa upson|olivia wallin|"
+        r"jessica adolfsson|sydney bard|cayla barnes|mia biotti|casey borgiel|"
+        r"mellissa channell|nina jobst|stephanie markowski|andrea br[aä]ndli|"
+        r"michelle pasiechnyk|alice philbert|manon rh[eé]aume|josh sciba|jimmy howard",
         re.I
     )
     return [entry for entry in parser.entries if terms.search(entry["title"])], status
 
 
 def fetch_all():
-    cutoff = time.time() - CONFIG["max_age_days"] * 86400
     items, seen_links, seen_titles = [], set(), []
     source_counts, feed_counts, team_counts = {}, {}, {}
     # Cap both the publisher domain and individual feed. Multiple official
@@ -144,6 +144,10 @@ def fetch_all():
     max_per_team = 24
 
     for feed in CONFIG["feeds"]:
+        # Give the brand-new Clutch a longer discovery window so founding-season
+        # roster moves, signings, and early coverage remain visible between updates.
+        feed_age_days = feed.get("max_age_days", 30 if feed["team"] == "Detroit Clutch" else CONFIG["max_age_days"])
+        cutoff = time.time() - feed_age_days * 86400
         if "REPLACE_ME" in feed["url"]:
             continue
         host = _host(feed["url"])
@@ -189,7 +193,8 @@ def fetch_all():
                 continue
             if feed_counts.get(feed_key, 0) >= max_per_feed:
                 continue
-            if team_counts.get(team, 0) >= max_per_team:
+            team_limit = 36 if team == "Detroit Clutch" else max_per_team
+            if team_counts.get(team, 0) >= team_limit:
                 continue
 
             seen_links.add(link)
