@@ -78,6 +78,86 @@
       "name": "r/MSUSpartans",
       "team": "Michigan State",
       "url": "https://www.reddit.com/r/MSUSpartans/top/.rss?t=day"
+    },
+    {
+      "name": "WMU Baseball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=baseball"
+    },
+    {
+      "name": "WMU Football",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=football"
+    },
+    {
+      "name": "WMU General Athletics",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=general"
+    },
+    {
+      "name": "WMU Men's Basketball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=mbball"
+    },
+    {
+      "name": "WMU Men's Ice Hockey",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=mhockey"
+    },
+    {
+      "name": "WMU Men's Soccer",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=msoc"
+    },
+    {
+      "name": "WMU Men's Tennis",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=mten"
+    },
+    {
+      "name": "WMU Softball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=softball"
+    },
+    {
+      "name": "WMU Women's Basketball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wbball"
+    },
+    {
+      "name": "WMU Women's Cross Country",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wcross"
+    },
+    {
+      "name": "WMU Women's Golf",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wgolf"
+    },
+    {
+      "name": "WMU Women's Gymnastics",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wgym"
+    },
+    {
+      "name": "WMU Women's Soccer",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wsoc"
+    },
+    {
+      "name": "WMU Women's Tennis",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wten"
+    },
+    {
+      "name": "WMU Women's Track & Field",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wtrack"
+    },
+    {
+      "name": "WMU Women's Volleyball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wvball"
     }
   ],
   "teams": [
@@ -87,12 +167,14 @@
     "Red Wings",
     "Michigan",
     "Michigan State",
-    "Detroit Clutch"
+    "Detroit Clutch",
+    "Western Michigan",
+    "Central Michigan"
   ],
   "radio": [
     {
       "label": "97.1 The Ticket",
-      "sub": "Lions \u00b7 Tigers \u00b7 Pistons \u00b7 Red Wings",
+      "sub": "Lions · Tigers · Pistons · Red Wings",
       "url": "https://www.audacy.com/971theticket",
       "teams": [
         "Lions",
@@ -104,7 +186,7 @@
     },
     {
       "label": "Michigan Sports Network",
-      "sub": "Wolverines \u00b7 WCSX 94.7 FM",
+      "sub": "Wolverines · WCSX 94.7 FM",
       "url": "https://www.mgoblue.com/sports/2017/6/16/football-broadcast-information",
       "teams": [
         "Michigan Football",
@@ -114,7 +196,7 @@
     },
     {
       "label": "Spartan Media Network",
-      "sub": "Michigan State \u00b7 Listen live",
+      "sub": "Michigan State · Listen live",
       "url": "https://msuspartans.com/watch",
       "teams": [
         "MSU Football",
@@ -124,7 +206,7 @@
     },
     {
       "label": "Watch the Clutch",
-      "sub": "PWHL YouTube \u00b7 The Spot Detroit 20",
+      "sub": "PWHL YouTube · The Spot Detroit 20",
       "url": "https://www.thepwhl.com/en/teams/detroit-clutch/where-to-watch",
       "teams": [
         "Detroit Clutch"
