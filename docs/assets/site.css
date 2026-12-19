@@ -12,3 +12,5 @@ a{color:inherit}a:hover{color:var(--red)}.site-header{background:var(--navy);col
 .official-monogram{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:#111b2c;color:#fff;border:3px solid #c82032;font-size:1.25rem;font-weight:950;letter-spacing:-.06em}
 .official-sources .official-grid a.official-source b{font-size:.86rem;text-align:center}
 .official-sources .official-grid a.official-source small{text-align:center}
+
+.official-logo img.clutch-logo{width:112px;height:72px;max-width:112px;object-fit:cover;object-position:center 50%;border-radius:4px}
