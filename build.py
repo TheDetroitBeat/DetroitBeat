@@ -76,10 +76,11 @@ def _near_duplicate(title, team, seen):
 def fetch_all():
     cutoff = time.time() - CONFIG["max_age_days"] * 86400
     items, seen_links, seen_titles = [], set(), []
-    source_counts, team_counts = {}, {}
-    # Caps are per publisher domain, not feed label. This prevents multiple
-    # WMU feeds or aliases from overwhelming the page.
-    max_per_source = 12
+    source_counts, feed_counts, team_counts = {}, {}, {}
+    # Cap both the publisher domain and individual feed. Multiple official
+    # WMU sport feeds can contribute, without one feed dominating the wire.
+    max_per_source = 18
+    max_per_feed = 8
     max_per_team = 24
 
     for feed in CONFIG["feeds"]:
@@ -119,7 +120,10 @@ def fetch_all():
             if any(key == old_title or _near_duplicate(title, team, [(old_title, old_team)])
                    for old_title, old_team in seen_titles):
                 continue
+            feed_key = (host, feed["name"])
             if source_counts.get(host, 0) >= max_per_source:
+                continue
+            if feed_counts.get(feed_key, 0) >= max_per_feed:
                 continue
             if team_counts.get(team, 0) >= max_per_team:
                 continue
@@ -127,6 +131,7 @@ def fetch_all():
             seen_links.add(link)
             seen_titles.append((key, team))
             source_counts[host] = source_counts.get(host, 0) + 1
+            feed_counts[feed_key] = feed_counts.get(feed_key, 0) + 1
             team_counts[team] = team_counts.get(team, 0) + 1
             items.append({
                 "title": title, "link": link, "source": feed["name"],
