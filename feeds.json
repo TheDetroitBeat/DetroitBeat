@@ -7,32 +7,32 @@
     {
       "name": "Pride of Detroit",
       "team": "Lions",
-      "url": "https://www.prideofdetroit.com/rss/current"
+      "url": "https://www.prideofdetroit.com/rss/index.xml"
     },
     {
       "name": "Bless You Boys",
       "team": "Tigers",
-      "url": "https://www.blessyouboys.com/rss/current"
+      "url": "https://www.blessyouboys.com/rss/index.xml"
     },
     {
       "name": "Detroit Bad Boys",
       "team": "Pistons",
-      "url": "https://www.detroitbadboys.com/rss/current"
+      "url": "https://www.detroitbadboys.com/rss/index.xml"
     },
     {
       "name": "Winging It In Motown",
       "team": "Red Wings",
-      "url": "https://www.wingingitinmotown.com/rss/current"
+      "url": "https://www.wingingitinmotown.com/feed/"
     },
     {
       "name": "Maize n Brew",
       "team": "Michigan",
-      "url": "https://www.maizenbrew.com/rss/current"
+      "url": "https://www.maizenbrew.com/rss/index.xml"
     },
     {
       "name": "The Only Colors",
       "team": "Michigan State",
-      "url": "https://www.theonlycolors.com/rss/current"
+      "url": "https://www.theonlycolors.com/rss/index.xml"
     },
     {
       "name": "r/detroitlions",
