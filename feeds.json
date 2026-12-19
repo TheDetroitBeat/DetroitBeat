@@ -35,29 +35,14 @@
       "url": "https://www.theonlycolors.com/rss/index.xml"
     },
     {
-      "name": "r/detroitlions",
-      "team": "Lions",
-      "url": "https://www.reddit.com/r/detroitlions/top/.rss?t=day"
-    },
-    {
-      "name": "r/MichiganWolverines",
+      "name": "MGoBlog",
       "team": "Michigan",
-      "url": "https://www.reddit.com/r/MichiganWolverines/top/.rss?t=day"
+      "url": "https://mgoblog.com/rss.xml"
     },
     {
-      "name": "r/DetroitRedWings",
-      "team": "Red Wings",
-      "url": "https://www.reddit.com/r/DetroitRedWings/top/.rss?t=day"
-    },
-    {
-      "name": "r/MotorCityKitties",
-      "team": "Tigers",
-      "url": "https://www.reddit.com/r/MotorCityKitties/top/.rss?t=day"
-    },
-    {
-      "name": "r/DetroitPistons",
-      "team": "Pistons",
-      "url": "https://www.reddit.com/r/DetroitPistons/top/.rss?t=day"
+      "name": "UM Hoops",
+      "team": "Michigan",
+      "url": "https://umhoops.com/feed/"
     },
     {
       "name": "WXYZ Detroit Clutch",
@@ -73,11 +58,6 @@
       "name": "Detroit Sports Nation",
       "team": "Auto",
       "url": "https://detroitsportsnation.com/feed"
-    },
-    {
-      "name": "r/MSUSpartans",
-      "team": "Michigan State",
-      "url": "https://www.reddit.com/r/MSUSpartans/top/.rss?t=day"
     },
     {
       "name": "WMU Baseball",
