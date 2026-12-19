@@ -13,4 +13,4 @@ a{color:inherit}a:hover{color:var(--red)}.site-header{background:var(--navy);col
 .official-sources .official-grid a.official-source b{font-size:.86rem;text-align:center}
 .official-sources .official-grid a.official-source small{text-align:center}
 
-.official-logo img.clutch-logo{width:140px;height:92px;max-width:140px;object-fit:cover;object-position:center center;background:transparent;border-radius:0}
+.official-logo img.clutch-logo{width:112px;height:112px;max-width:112px;object-fit:contain;object-position:center;background:transparent;border-radius:0}
