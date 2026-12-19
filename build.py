@@ -10,6 +10,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 import feedparser
+from html.parser import HTMLParser
+from urllib.request import Request, urlopen
 import frontmatter
 import markdown
 
@@ -73,6 +75,64 @@ def _near_duplicate(title, team, seen):
     return False
 
 
+
+class _PWHLNewsParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.entries = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href", "")
+            if "/news/" in href:
+                self.current = {"link": href, "title": ""}
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["title"] += " " + data
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current is not None:
+            title = clean(self.current["title"], 180)
+            link = self.current["link"]
+            if title and link:
+                if link.startswith("/"):
+                    link = "https://www.thepwhl.com" + link
+                match = re.search(r"/(20\d{2})/([a-z]+)/([0-3]?\d)/", link, re.I)
+                published = None
+                if match:
+                    try:
+                        published = time.strptime(
+                            "{} {} {}".format(match.group(1), match.group(2), match.group(3)),
+                            "%Y %B %d"
+                        )
+                    except ValueError:
+                        pass
+                self.entries.append({"title": title, "link": link, "published_parsed": published})
+            self.current = None
+
+
+def _fetch_pwhl_entries(url):
+    request = Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; TheDetroitBeat/1.0; +https://thedetroitbeat.github.io/DetroitBeat/)"
+    })
+    with urlopen(request, timeout=20) as response:
+        html_text = response.read().decode("utf-8", errors="replace")
+        status = response.status
+    parser = _PWHLNewsParser()
+    parser.feed(html_text)
+    terms = re.compile(
+        r"detroit|clutch|hilary knight|jesse compher|daryl watts|hannah bilka|"
+        r"shiann darkangelo|akane shiga|andrea br[aä]ndli|alice philbert|"
+        r"olivia wallin|britta curl|sena catterall|kira juodikis|gabby jones|"
+        r"mk o.?brien|jessica adolfsson|sydney bard|cayla barnes|"
+        r"mia biotti|casey borgiel|mellissa channell|nina jobst|stephanie markowski",
+        re.I
+    )
+    return [entry for entry in parser.entries if terms.search(entry["title"])], status
+
+
 def fetch_all():
     cutoff = time.time() - CONFIG["max_age_days"] * 86400
     items, seen_links, seen_titles = [], set(), []
@@ -80,7 +140,7 @@ def fetch_all():
     # Cap both the publisher domain and individual feed. Multiple official
     # WMU sport feeds can contribute, without one feed dominating the wire.
     max_per_source = 24
-    max_per_feed = 5
+    max_per_feed = 12
     max_per_team = 24
 
     for feed in CONFIG["feeds"]:
@@ -88,29 +148,29 @@ def fetch_all():
             continue
         host = _host(feed["url"])
         try:
-            parsed = feedparser.parse(
-                feed["url"],
-                agent="Mozilla/5.0 (compatible; TheDetroitBeat/1.0; +https://thedetroitbeat.github.io/DetroitBeat/)",
-            )
+            if feed.get("type") == "html":
+                entries, status = _fetch_pwhl_entries(feed["url"])
+                bozo = 0
+            else:
+                parsed = feedparser.parse(
+                    feed["url"],
+                    agent="Mozilla/5.0 (compatible; TheDetroitBeat/1.0; +https://thedetroitbeat.github.io/DetroitBeat/)",
+                )
+                entries = parsed.entries
+                status = getattr(parsed, "status", None)
+                bozo = getattr(parsed, "bozo", 0)
         except Exception as exc:
             print(f"FEED ERROR {feed['name']} ({host}): {exc}")
             continue
 
-        status = getattr(parsed, "status", None)
-        bozo = getattr(parsed, "bozo", 0)
         if status or bozo:
             print(f"FEED CHECK {feed['name']} ({host}): HTTP {status or 'unknown'}, parse_warning={bool(bozo)}")
         entries_added = 0
 
-        for e in parsed.entries:
+        for e in entries:
             link, title = e.get("link"), clean(e.get("title"), 160)
             if not link or not title:
                 continue
-            struct = e.get("published_parsed") or e.get("updated_parsed")
-            ts = time.mktime(struct) if struct else time.time()
-            if ts < cutoff or link in seen_links:
-                continue
-
             summary = e.get("summary", "")
             team = feed["team"] if feed["team"] != "Auto" else infer_team(title + " " + summary)
             if feed["team"] == "Auto" and not _is_relevant_auto(team, title, summary):
@@ -140,7 +200,7 @@ def fetch_all():
             entries_added += 1
 
         print(
-            f"FEED {feed['name']} ({host}): fetched={len(parsed.entries)}, "
+            f"FEED {feed['name']} ({host}): fetched={len(entries)}, "
             f"kept={entries_added}, HTTP={status or 'n/a'}, parse_warning={bool(bozo)}"
         )
 
