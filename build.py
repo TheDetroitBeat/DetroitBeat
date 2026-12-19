@@ -35,11 +35,15 @@ def norm_title(title):
 
 
 TEAM_PATTERNS = [
-    ("Detroit Clutch", r"\bclutch\b|\bPWHL\b"),
-    ("Michigan State", r"michigan state|\bspartans\b|\bMSU\b"),
-    ("Michigan", r"\bwolverines\b|\bu-?m\b|university of michigan|\bmichigan\b"),
-    ("Red Wings", r"red wings"), ("Lions", r"\blions\b"),
-    ("Tigers", r"\btigers\b"), ("Pistons", r"\bpistons\b"),
+    ("Detroit Clutch", r"\\bclutch\\b|\\bPWHL\\b|detroit.*women.?s hockey"),
+    ("Michigan State", r"michigan state|\\bspartans\\b|\\bMSU\\b|tom izzo|sparty"),
+    ("Michigan", r"\\bwolverines\\b|\\bu-?m\\b|university of michigan|jim harbaugh|sherrone moore|dusty may"),
+    ("Red Wings", r"red wings|dylan larkin|moritz seider|lucas raymond|alex debrincat|patrick kane|simon edvinsson|cam talbot"),
+    ("Lions", r"\\blions\\b|jared goff|jahmyr gibbs|amon.?ra st\\.? brown|aiden hutchinson|dan campbell|david montgomery|sam laporta|jameson williams|kerby joseph|jack campbell"),
+    ("Tigers", r"\\btigers\\b|tarik skubal| Riley greene|riley greene|spencer torkelson|kerry carpenter|colt keith|max clark|jack flaherty|jake rogers|aj hinch"),
+    ("Pistons", r"\\bpistons\\b|cade cunningham|jalen duren|jaden ivey|ausar thompson|ron holland|tobias harris|detroit basketball"),
+    ("Western Michigan", r"western michigan|\\bwm[u]?\\b|\\bbroncos\\b"),
+    ("Central Michigan", r"central michigan|\\bcmu\\b|\\bchippewas\\b"),
 ]
 
 
@@ -50,32 +54,98 @@ def infer_team(text):
     return "Local"
 
 
+def _host(url):
+    from urllib.parse import urlparse
+    return urlparse(url).netloc.lower().removeprefix("www.")
+
+
+def _is_relevant_auto(team, title, summary):
+    """Keep broad auto-tagged feeds focused on the Michigan teams we cover."""
+    return team != "Local"
+
+
+def _near_duplicate(title, team, seen):
+    from difflib import SequenceMatcher
+    candidate = norm_title(title)
+    for old_title, old_team in seen:
+        if team == old_team and SequenceMatcher(None, candidate, old_title).ratio() >= 0.88:
+            return True
+    return False
+
+
 def fetch_all():
     cutoff = time.time() - CONFIG["max_age_days"] * 86400
-    items, seen_links, seen_titles = [], set(), set()
+    items, seen_links, seen_titles = [], set(), []
+    source_counts, team_counts = {}, {}
+    # Caps are per publisher domain, not feed label. This prevents multiple
+    # WMU feeds or aliases from overwhelming the page.
+    max_per_source = 12
+    max_per_team = 24
+
     for feed in CONFIG["feeds"]:
         if "REPLACE_ME" in feed["url"]:
             continue
+        host = _host(feed["url"])
         try:
-            parsed = feedparser.parse(feed["url"], agent="TheDetroitBeat/1.0")
+            parsed = feedparser.parse(
+                feed["url"],
+                agent="Mozilla/5.0 (compatible; TheDetroitBeat/1.0; +https://thedetroitbeat.github.io/DetroitBeat/)",
+            )
         except Exception as exc:
-            print(f"skip {feed['name']}: {exc}")
+            print(f"FEED ERROR {feed['name']} ({host}): {exc}")
             continue
+
+        status = getattr(parsed, "status", None)
+        bozo = getattr(parsed, "bozo", 0)
+        if status or bozo:
+            print(f"FEED CHECK {feed['name']} ({host}): HTTP {status or 'unknown'}, parse_warning={bool(bozo)}")
+        entries_added = 0
+
         for e in parsed.entries:
             link, title = e.get("link"), clean(e.get("title"), 160)
             if not link or not title:
                 continue
             struct = e.get("published_parsed") or e.get("updated_parsed")
             ts = time.mktime(struct) if struct else time.time()
-            key = norm_title(title)
-            if ts < cutoff or link in seen_links or key in seen_titles:
+            if ts < cutoff or link in seen_links:
                 continue
-            seen_links.add(link); seen_titles.add(key)
-            items.append({"title": title, "link": link, "source": feed["name"],
-                "team": infer_team(title + " " + e.get("summary", "")) if feed["team"] == "Auto" else feed["team"],
-                "ts": ts, "blurb": clean(e.get("summary", ""))})
-        print(f"{feed['name']}: {len(parsed.entries)} entries")
+
+            summary = e.get("summary", "")
+            team = feed["team"] if feed["team"] != "Auto" else infer_team(title + " " + summary)
+            if feed["team"] == "Auto" and not _is_relevant_auto(team, title, summary):
+                continue
+
+            key = norm_title(title)
+            if any(key == old_title or _near_duplicate(title, team, [(old_title, old_team)])
+                   for old_title, old_team in seen_titles):
+                continue
+            if source_counts.get(host, 0) >= max_per_source:
+                continue
+            if team_counts.get(team, 0) >= max_per_team:
+                continue
+
+            seen_links.add(link)
+            seen_titles.append((key, team))
+            source_counts[host] = source_counts.get(host, 0) + 1
+            team_counts[team] = team_counts.get(team, 0) + 1
+            items.append({
+                "title": title, "link": link, "source": feed["name"],
+                "team": team, "ts": ts, "blurb": clean(summary)
+            })
+            entries_added += 1
+
+        print(
+            f"FEED {feed['name']} ({host}): fetched={len(parsed.entries)}, "
+            f"kept={entries_added}, HTTP={status or 'n/a'}, parse_warning={bool(bozo)}"
+        )
+
     items.sort(key=lambda i: i["ts"], reverse=True)
+    print("NEWS WIRE BALANCE: " + ", ".join(
+        f"{team}={count}" for team, count in sorted(team_counts.items())
+    ))
+    print("NEWS WIRE SOURCES: " + ", ".join(
+        f"{host}={count}" for host, count in sorted(source_counts.items())
+    ))
     return items[:CONFIG["max_items"]]
 
 
