@@ -45,6 +45,12 @@
       "url": "https://umhoops.com/feed/"
     },
     {
+      "name": "PWHL Detroit Clutch Official",
+      "team": "Detroit Clutch",
+      "url": "https://www.thepwhl.com/en/teams/detroit-clutch/news",
+      "type": "html"
+    },
+    {
       "name": "WXYZ Detroit Clutch",
       "team": "Detroit Clutch",
       "url": "https://www.wxyz.com/sports/pwhl-detroit-clutch.rss"
