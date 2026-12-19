@@ -1,0 +1,136 @@
+{
+  "site_title": "The Detroit Beat",
+  "tagline": "Every Michigan sports story worth your time, updated automatically.",
+  "max_items": 120,
+  "max_age_days": 7,
+  "feeds": [
+    {
+      "name": "Pride of Detroit",
+      "team": "Lions",
+      "url": "https://www.prideofdetroit.com/rss/current"
+    },
+    {
+      "name": "Bless You Boys",
+      "team": "Tigers",
+      "url": "https://www.blessyouboys.com/rss/current"
+    },
+    {
+      "name": "Detroit Bad Boys",
+      "team": "Pistons",
+      "url": "https://www.detroitbadboys.com/rss/current"
+    },
+    {
+      "name": "Winging It In Motown",
+      "team": "Red Wings",
+      "url": "https://www.wingingitinmotown.com/rss/current"
+    },
+    {
+      "name": "Maize n Brew",
+      "team": "Michigan",
+      "url": "https://www.maizenbrew.com/rss/current"
+    },
+    {
+      "name": "The Only Colors",
+      "team": "Michigan State",
+      "url": "https://www.theonlycolors.com/rss/current"
+    },
+    {
+      "name": "r/detroitlions",
+      "team": "Lions",
+      "url": "https://www.reddit.com/r/detroitlions/top/.rss?t=day"
+    },
+    {
+      "name": "r/MichiganWolverines",
+      "team": "Michigan",
+      "url": "https://www.reddit.com/r/MichiganWolverines/top/.rss?t=day"
+    },
+    {
+      "name": "r/DetroitRedWings",
+      "team": "Red Wings",
+      "url": "https://www.reddit.com/r/DetroitRedWings/top/.rss?t=day"
+    },
+    {
+      "name": "r/MotorCityKitties",
+      "team": "Tigers",
+      "url": "https://www.reddit.com/r/MotorCityKitties/top/.rss?t=day"
+    },
+    {
+      "name": "r/DetroitPistons",
+      "team": "Pistons",
+      "url": "https://www.reddit.com/r/DetroitPistons/top/.rss?t=day"
+    },
+    {
+      "name": "WXYZ Detroit Clutch",
+      "team": "Detroit Clutch",
+      "url": "https://www.wxyz.com/sports/pwhl-detroit-clutch.rss"
+    },
+    {
+      "name": "MLive Sports",
+      "team": "Auto",
+      "url": "https://www.mlive.com/arc/outboundfeeds/rss/category/sports/?outputType=xml"
+    },
+    {
+      "name": "Detroit Sports Nation",
+      "team": "Auto",
+      "url": "https://detroitsportsnation.com/feed"
+    },
+    {
+      "name": "r/MSUSpartans",
+      "team": "Michigan State",
+      "url": "https://www.reddit.com/r/MSUSpartans/top/.rss?t=day"
+    }
+  ],
+  "teams": [
+    "Lions",
+    "Tigers",
+    "Pistons",
+    "Red Wings",
+    "Michigan",
+    "Michigan State",
+    "Detroit Clutch"
+  ],
+  "radio": [
+    {
+      "label": "97.1 The Ticket",
+      "sub": "Lions \u00b7 Tigers \u00b7 Pistons \u00b7 Red Wings",
+      "url": "https://www.audacy.com/971theticket",
+      "teams": [
+        "Lions",
+        "Tigers",
+        "Pistons",
+        "Red Wings"
+      ],
+      "verb": "Listen"
+    },
+    {
+      "label": "Michigan Sports Network",
+      "sub": "Wolverines \u00b7 WCSX 94.7 FM",
+      "url": "https://www.mgoblue.com/sports/2017/6/16/football-broadcast-information",
+      "teams": [
+        "Michigan Football",
+        "Michigan Basketball"
+      ],
+      "verb": "Listen"
+    },
+    {
+      "label": "Spartan Media Network",
+      "sub": "Michigan State \u00b7 Listen live",
+      "url": "https://msuspartans.com/watch",
+      "teams": [
+        "MSU Football",
+        "MSU Basketball"
+      ],
+      "verb": "Listen"
+    },
+    {
+      "label": "Watch the Clutch",
+      "sub": "PWHL YouTube \u00b7 The Spot Detroit 20",
+      "url": "https://www.thepwhl.com/en/teams/detroit-clutch/where-to-watch",
+      "teams": [
+        "Detroit Clutch"
+      ],
+      "verb": "Watch",
+      "gameday_label": "Watch: PWHL YouTube & The Spot"
+    }
+  ]
+}
