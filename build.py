@@ -171,6 +171,10 @@ def fetch_all():
             link, title = e.get("link"), clean(e.get("title"), 160)
             if not link or not title:
                 continue
+            struct = e.get("published_parsed") or e.get("updated_parsed")
+            ts = time.mktime(struct) if struct else time.time()
+            if ts < cutoff or link in seen_links:
+                continue
             summary = e.get("summary", "")
             team = feed["team"] if feed["team"] != "Auto" else infer_team(title + " " + summary)
             if feed["team"] == "Auto" and not _is_relevant_auto(team, title, summary):
