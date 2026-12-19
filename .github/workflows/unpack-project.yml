@@ -20,7 +20,7 @@ jobs:
           cp -a /tmp/project/. .
           rm detroit-beat-github-upload.zip
 
-      -       - name: Commit project
+      - name: Commit project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
