@@ -1,7 +1,9 @@
 {
-  "name": "The Detroit Beat Editorial Desk",
+  "name": "Dennis DuBay",
   "slug": "editorial-desk",
   "role": "Editorial Director",
-  "teams": ["Michigan Sports"],
+  "teams": [
+    "Michigan Sports"
+  ],
   "bio": "Editorial leadership and original coverage from The Detroit Beat."
 }
