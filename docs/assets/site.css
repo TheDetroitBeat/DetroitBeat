@@ -108,17 +108,3 @@ a{color:inherit}a:hover{color:var(--red)}.site-header{background:var(--navy);col
   white-space:nowrap;
   border:0;
 }
-
-
-/* Team-colored labels */
-.tag.team-tag,.article-kicker.team-tag{background:var(--team-bg,#c82032);color:var(--team-fg,#fff)}
-.team-lions{--team-bg:#0076b6;--team-fg:#fff}
-.team-tigers{--team-bg:#0c2340;--team-fg:#fff}
-.team-pistons{--team-bg:#1d42ba;--team-fg:#fff}
-.team-red-wings{--team-bg:#ce1126;--team-fg:#fff}
-.team-clutch{--team-bg:#6a1b3a;--team-fg:#fff}
-.team-michigan{--team-bg:#ffcb05;--team-fg:#00274c}
-.team-msu{--team-bg:#18453b;--team-fg:#fff}
-.team-western{--team-bg:#6c4023;--team-fg:#fff}
-.team-central{--team-bg:#6a0032;--team-fg:#fff}
-.team-default{--team-bg:#c82032;--team-fg:#fff}
