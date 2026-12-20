@@ -14,3 +14,52 @@ a{color:inherit}a:hover{color:var(--red)}.site-header{background:var(--navy);col
 .official-sources .official-grid a.official-source small{text-align:center}
 
 .official-logo img.clutch-logo{width:112px;height:112px;max-width:112px;object-fit:contain;object-position:center;background:transparent;border-radius:0}
+
+
+/* Sports identity: textured banner and stronger navigation; page layout remains unchanged */
+.site-header{
+  position:relative;
+  overflow:hidden;
+  background-color:#07120d;
+  background-image:
+    linear-gradient(180deg,rgba(2,8,6,.24),rgba(2,8,6,.72)),
+    repeating-linear-gradient(112deg,rgba(55,105,55,.12) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(18deg,rgba(0,0,0,.22) 0 2px,transparent 2px 6px),
+    radial-gradient(ellipse at 50% 45%,#24452a 0%,#102718 48%,#050b08 100%);
+  border-bottom:5px solid var(--red);
+}
+.site-header .brand-image{display:block;position:relative;z-index:1}
+.site-header .brand-image img{mix-blend-mode:lighten}
+.mast-nav{
+  max-width:none;
+  width:100%;
+  min-height:54px;
+  margin:0;
+  padding:0 max(18px,calc((100% - 1120px)/2));
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  overflow-x:auto;
+  background:#0b172b;
+  border-bottom:2px solid #c82032;
+  color:#f5f3ed;
+}
+.mast-nav a{
+  display:flex;
+  align-items:center;
+  padding:13px 19px;
+  border-right:1px solid rgba(225,232,242,.22);
+  color:#f5f3ed;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .15s ease,color .15s ease;
+}
+.mast-nav a:first-child{border-left:1px solid rgba(225,232,242,.22)}
+.mast-nav a:hover,.mast-nav a:focus-visible{
+  background:#c82032;
+  color:#fff;
+}
+@media(max-width:600px){
+  .mast-nav{padding:0 8px}
+  .mast-nav a{padding:12px 14px}
+}
