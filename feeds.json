@@ -4,63 +4,335 @@
   "max_items": 120,
   "max_age_days": 7,
   "feeds": [
-    {"name":"Pride of Detroit","team":"Lions","url":"https://www.prideofdetroit.com/rss/index.xml"},
-    {"name":"Bless You Boys","team":"Tigers","url":"https://www.blessyouboys.com/rss/index.xml"},
-    {"name":"Detroit Bad Boys","team":"Pistons","url":"https://www.detroitbadboys.com/rss/index.xml"},
-    {"name":"Winging It In Motown","team":"Red Wings","url":"https://www.wingingitinmotown.com/feed/"},
-    {"name":"Maize n Brew","team":"Michigan","url":"https://www.maizenbrew.com/rss/index.xml"},
-    {"name":"The Only Colors","team":"Michigan State","url":"https://www.theonlycolors.com/rss/index.xml"},
-    {"name":"MGoBlog","team":"Michigan","url":"https://mgoblog.com/fbfeed"},
-    {"name":"UM Hoops","team":"Michigan","url":"https://umhoops.com/feed/"},
-    {"name":"PWHL Detroit Clutch Official","team":"Detroit Clutch","url":"https://www.thepwhl.com/en/teams/detroit-clutch/news","type":"html"},
-    {"name":"WXYZ Detroit Clutch","team":"Detroit Clutch","url":"https://www.wxyz.com/sports/pwhl-detroit-clutch.rss"},
-    {"name":"CBS Detroit Sports","team":"Auto","url":"https://www.cbsnews.com/detroit/latest/rss/sports/"},
-    {"name":"Yahoo Sports All Sports","team":"Auto","url":"https://sports.yahoo.com/rss/"},
-    {"name":"Yahoo Sports NFL","team":"Auto","url":"https://sports.yahoo.com/nfl/rss/"},
-    {"name":"Yahoo Sports MLB","team":"Auto","url":"https://sports.yahoo.com/mlb/rss/"},
-    {"name":"Yahoo Sports NBA","team":"Auto","url":"https://sports.yahoo.com/nba/rss/"},
-    {"name":"Yahoo Sports NHL","team":"Auto","url":"https://sports.yahoo.com/nhl/rss/"},
-    {"name":"Yahoo Sports General News","team":"Auto","url":"https://sports.yahoo.com/general/news/rss/"},
-    {"name":"MLive Sports","team":"Auto","url":"https://www.mlive.com/arc/outboundfeeds/rss/category/sports/?outputType=xml"},
-    {"name":"Detroit Sports Nation","team":"Auto","url":"https://detroitsportsnation.com/feed"},
-    {"name":"The Athletic NFL","team":"Auto","url":"https://www.nytimes.com/athletic/rss/nfl/"},
-    {"name":"The Athletic MLB","team":"Auto","url":"https://www.nytimes.com/athletic/rss/mlb/"},
-    {"name":"The Athletic NHL","team":"Auto","url":"https://www.nytimes.com/athletic/rss/nhl/"},
-    {"name":"The Athletic NBA","team":"Auto","url":"https://www.nytimes.com/athletic/rss/nba/"},
-    {"name":"The Athletic College Football","team":"Auto","url":"https://www.nytimes.com/athletic/rss/college-football/"},
-    {"name":"WMU Baseball","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=baseball"},
-    {"name":"WMU Football","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=football"},
-    {"name":"WMU General Athletics","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=general"},
-    {"name":"WMU Men's Basketball","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=mbball"},
-    {"name":"WMU Men's Ice Hockey","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=mhockey"},
-    {"name":"WMU Men's Soccer","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=msoc"},
-    {"name":"WMU Men's Tennis","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=mten"},
-    {"name":"WMU Softball","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=softball"},
-    {"name":"WMU Women's Basketball","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=wbball"},
-    {"name":"WMU Women's Cross Country","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=wcross"},
-    {"name":"WMU Women's Golf","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=wgolf"},
-    {"name":"WMU Women's Gymnastics","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=wgym"},
-    {"name":"WMU Women's Soccer","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=wsoc"},
-    {"name":"WMU Women's Tennis","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=wten"},
-    {"name":"WMU Women's Track & Field","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=wtrack"},
-    {"name":"WMU Women's Volleyball","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=wvball"}
+    {
+      "name": "Pride of Detroit",
+      "team": "Lions",
+      "url": "https://www.prideofdetroit.com/rss/index.xml"
+    },
+    {
+      "name": "Bless You Boys",
+      "team": "Tigers",
+      "url": "https://www.blessyouboys.com/rss/index.xml"
+    },
+    {
+      "name": "Detroit Bad Boys",
+      "team": "Pistons",
+      "url": "https://www.detroitbadboys.com/rss/index.xml"
+    },
+    {
+      "name": "Winging It In Motown",
+      "team": "Red Wings",
+      "url": "https://www.wingingitinmotown.com/feed/"
+    },
+    {
+      "name": "Maize n Brew",
+      "team": "Michigan",
+      "url": "https://www.maizenbrew.com/rss/index.xml"
+    },
+    {
+      "name": "The Only Colors",
+      "team": "Michigan State",
+      "url": "https://www.theonlycolors.com/rss/index.xml"
+    },
+    {
+      "name": "MGoBlog",
+      "team": "Michigan",
+      "url": "https://mgoblog.com/fbfeed"
+    },
+    {
+      "name": "UM Hoops",
+      "team": "Michigan",
+      "url": "https://umhoops.com/feed/"
+    },
+    {
+      "name": "PWHL Detroit Clutch Official",
+      "team": "Detroit Clutch",
+      "url": "https://www.thepwhl.com/en/teams/detroit-clutch/news",
+      "type": "html"
+    },
+    {
+      "name": "WXYZ Detroit Clutch",
+      "team": "Detroit Clutch",
+      "url": "https://www.wxyz.com/sports/pwhl-detroit-clutch.rss"
+    },
+    {
+      "name": "CBS Detroit Sports",
+      "team": "Auto",
+      "url": "https://www.cbsnews.com/detroit/latest/rss/sports/"
+    },
+    {
+      "name": "Yahoo Sports All Sports",
+      "team": "Auto",
+      "url": "https://sports.yahoo.com/rss/"
+    },
+    {
+      "name": "Yahoo Sports NFL",
+      "team": "Auto",
+      "url": "https://sports.yahoo.com/nfl/rss/"
+    },
+    {
+      "name": "Yahoo Sports MLB",
+      "team": "Auto",
+      "url": "https://sports.yahoo.com/mlb/rss/"
+    },
+    {
+      "name": "Yahoo Sports NBA",
+      "team": "Auto",
+      "url": "https://sports.yahoo.com/nba/rss/"
+    },
+    {
+      "name": "Yahoo Sports NHL",
+      "team": "Auto",
+      "url": "https://sports.yahoo.com/nhl/rss/"
+    },
+    {
+      "name": "Yahoo Sports General News",
+      "team": "Auto",
+      "url": "https://sports.yahoo.com/general/news/rss/"
+    },
+    {
+      "name": "MLive Sports",
+      "team": "Auto",
+      "url": "https://www.mlive.com/arc/outboundfeeds/rss/category/sports/?outputType=xml"
+    },
+    {
+      "name": "Detroit Sports Nation",
+      "team": "Auto",
+      "url": "https://detroitsportsnation.com/feed"
+    },
+    {
+      "name": "The Athletic NFL",
+      "team": "Auto",
+      "url": "https://www.nytimes.com/athletic/rss/nfl/"
+    },
+    {
+      "name": "The Athletic MLB",
+      "team": "Auto",
+      "url": "https://www.nytimes.com/athletic/rss/mlb/"
+    },
+    {
+      "name": "The Athletic NHL",
+      "team": "Auto",
+      "url": "https://www.nytimes.com/athletic/rss/nhl/"
+    },
+    {
+      "name": "The Athletic NBA",
+      "team": "Auto",
+      "url": "https://www.nytimes.com/athletic/rss/nba/"
+    },
+    {
+      "name": "The Athletic College Football",
+      "team": "Auto",
+      "url": "https://www.nytimes.com/athletic/rss/college-football/"
+    },
+    {
+      "name": "WMU Baseball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=baseball"
+    },
+    {
+      "name": "WMU Football",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=football"
+    },
+    {
+      "name": "WMU General Athletics",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=general"
+    },
+    {
+      "name": "WMU Men's Basketball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=mbball"
+    },
+    {
+      "name": "WMU Men's Ice Hockey",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=mhockey"
+    },
+    {
+      "name": "WMU Men's Soccer",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=msoc"
+    },
+    {
+      "name": "WMU Men's Tennis",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=mten"
+    },
+    {
+      "name": "WMU Softball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=softball"
+    },
+    {
+      "name": "WMU Women's Basketball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wbball"
+    },
+    {
+      "name": "WMU Women's Cross Country",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wcross"
+    },
+    {
+      "name": "WMU Women's Golf",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wgolf"
+    },
+    {
+      "name": "WMU Women's Gymnastics",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wgym"
+    },
+    {
+      "name": "WMU Women's Soccer",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wsoc"
+    },
+    {
+      "name": "WMU Women's Tennis",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wten"
+    },
+    {
+      "name": "WMU Women's Track & Field",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wtrack"
+    },
+    {
+      "name": "WMU Women's Volleyball",
+      "team": "Western Michigan",
+      "url": "https://wmubroncos.com/rss.aspx?path=wvball"
+    }
   ],
-  "teams": ["Lions","Tigers","Pistons","Red Wings","Michigan","Michigan State","Detroit Clutch","Western Michigan","Central Michigan"],
+  "teams": [
+    "Lions",
+    "Tigers",
+    "Pistons",
+    "Red Wings",
+    "Michigan",
+    "Michigan State",
+    "Detroit Clutch",
+    "Western Michigan",
+    "Central Michigan"
+  ],
   "radio": [
-    {"label":"97.1 The Ticket","sub":"Lions · Tigers · Pistons · Red Wings","url":"https://www.audacy.com/971theticket","teams":["Lions","Tigers","Pistons","Red Wings"],"verb":"Listen"},
-    {"label":"Michigan Sports Network","sub":"Wolverines · WCSX 94.7 FM","url":"https://www.mgoblue.com/sports/2017/6/16/football-broadcast-information","teams":["Michigan Football","Michigan Basketball"],"verb":"Listen"},
-    {"label":"Spartan Media Network","sub":"Michigan State · Listen live","url":"https://msuspartans.com/watch","teams":["MSU Football","MSU Basketball"],"verb":"Listen"},
-    {"label":"Watch the Clutch","sub":"PWHL YouTube · The Spot Detroit 20","url":"https://www.thepwhl.com/en/teams/detroit-clutch/where-to-watch","teams":["Detroit Clutch"],"verb":"Watch","gameday_label":"Watch: PWHL YouTube & The Spot"}
+    {
+      "label": "97.1 The Ticket",
+      "sub": "Lions · Tigers · Pistons · Red Wings",
+      "url": "https://www.audacy.com/971theticket",
+      "teams": [
+        "Lions",
+        "Tigers",
+        "Pistons",
+        "Red Wings"
+      ],
+      "verb": "Listen"
+    },
+    {
+      "label": "Michigan Sports Network",
+      "sub": "Wolverines · WCSX 94.7 FM",
+      "url": "https://www.mgoblue.com/sports/2017/6/16/football-broadcast-information",
+      "teams": [
+        "Michigan Football",
+        "Michigan Basketball"
+      ],
+      "verb": "Listen"
+    },
+    {
+      "label": "Spartan Media Network",
+      "sub": "Michigan State · Listen live",
+      "url": "https://msuspartans.com/watch",
+      "teams": [
+        "MSU Football",
+        "MSU Basketball"
+      ],
+      "verb": "Listen"
+    },
+    {
+      "label": "Watch the Clutch",
+      "sub": "PWHL YouTube · The Spot Detroit 20",
+      "url": "https://www.thepwhl.com/en/teams/detroit-clutch/where-to-watch",
+      "teams": [
+        "Detroit Clutch"
+      ],
+      "verb": "Watch",
+      "gameday_label": "Watch: PWHL YouTube & The Spot"
+    },
+    {
+      "label": "100.9 The Mitt",
+      "sub": "Midland · Listen live",
+      "url": "https://www.1009themitt.com/",
+      "teams": [
+        "Midland"
+      ],
+      "verb": "Listen"
+    }
   ],
   "official_sources": [
-    {"team":"Lions","name":"Detroit Lions","label":"Official team news","url":"https://www.detroitlions.com/news/","logo":"https://a.espncdn.com/i/teamlogos/nfl/500/det.png"},
-    {"team":"Tigers","name":"Detroit Tigers","label":"Official team news","url":"https://www.mlb.com/tigers/news","logo":"https://a.espncdn.com/i/teamlogos/mlb/500/det.png"},
-    {"team":"Pistons","name":"Detroit Pistons","label":"Official team news","url":"https://www.nba.com/pistons/news","logo":"https://a.espncdn.com/i/teamlogos/nba/500/det.png"},
-    {"team":"Red Wings","name":"Detroit Red Wings","label":"Official team news","url":"https://www.nhl.com/redwings/news/","logo":"https://a.espncdn.com/i/teamlogos/nhl/500/det.png"},
-    {"team":"Detroit Clutch","name":"Detroit Clutch","label":"Official PWHL team news","url":"https://www.thepwhl.com/en/teams/detroit-clutch/news","logo":"assets/IMG_1282.png"},
-    {"team":"Michigan","name":"Michigan Wolverines","label":"Official athletics news","url":"https://mgoblue.com/sports/athletic-news","logo":"https://a.espncdn.com/i/teamlogos/ncaa/500/130.png"},
-    {"team":"Michigan State","name":"Michigan State Spartans","label":"Official athletics news","url":"https://msuspartans.com/news","logo":"https://a.espncdn.com/i/teamlogos/ncaa/500/127.png"},
-    {"team":"Western Michigan","name":"Western Michigan Broncos","label":"Official athletics news","url":"https://wmubroncos.com/news","logo":"https://a.espncdn.com/i/teamlogos/ncaa/500/2711.png"},
-    {"team":"Central Michigan","name":"Central Michigan Chippewas","label":"Official athletics news","url":"https://cmuchippewas.com/news","logo":"https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png"}
+    {
+      "team": "Lions",
+      "name": "Detroit Lions",
+      "label": "Official team news",
+      "url": "https://www.detroitlions.com/news/",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+    },
+    {
+      "team": "Tigers",
+      "name": "Detroit Tigers",
+      "label": "Official team news",
+      "url": "https://www.mlb.com/tigers/news",
+      "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/det.png"
+    },
+    {
+      "team": "Pistons",
+      "name": "Detroit Pistons",
+      "label": "Official team news",
+      "url": "https://www.nba.com/pistons/news",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+    },
+    {
+      "team": "Red Wings",
+      "name": "Detroit Red Wings",
+      "label": "Official team news",
+      "url": "https://www.nhl.com/redwings/news/",
+      "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/det.png"
+    },
+    {
+      "team": "Detroit Clutch",
+      "name": "Detroit Clutch",
+      "label": "Official PWHL team news",
+      "url": "https://www.thepwhl.com/en/teams/detroit-clutch/news",
+      "logo": "assets/IMG_1282.png"
+    },
+    {
+      "team": "Michigan",
+      "name": "Michigan Wolverines",
+      "label": "Official athletics news",
+      "url": "https://mgoblue.com/sports/athletic-news",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png"
+    },
+    {
+      "team": "Michigan State",
+      "name": "Michigan State Spartans",
+      "label": "Official athletics news",
+      "url": "https://msuspartans.com/news",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png"
+    },
+    {
+      "team": "Western Michigan",
+      "name": "Western Michigan Broncos",
+      "label": "Official athletics news",
+      "url": "https://wmubroncos.com/news",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2711.png"
+    },
+    {
+      "team": "Central Michigan",
+      "name": "Central Michigan Chippewas",
+      "label": "Official athletics news",
+      "url": "https://cmuchippewas.com/news",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png"
+    }
   ]
 }
