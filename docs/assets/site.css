@@ -78,3 +78,33 @@ a{color:inherit}a:hover{color:var(--red)}.site-header{background:var(--navy);col
 .site-header .brand-image img{
   mix-blend-mode:screen;
 }
+
+
+/* Approved stadium artwork: keep the banner image separate from the working nav. */
+.home-banner{
+  position:relative;
+  width:100%;
+  height:clamp(100px,18.7vw,250px);
+  min-height:100px;
+  padding:0;
+  overflow:hidden;
+  background:#07160c url("IMG_1283.jpeg") center top / cover no-repeat;
+  border-bottom:0;
+}
+.home-banner .brand-image{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:block;
+}
+.visually-hidden{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
