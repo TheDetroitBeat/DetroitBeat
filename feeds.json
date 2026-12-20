@@ -219,6 +219,21 @@
       "name": "USA Today Spartans Wire",
       "team": "Michigan State",
       "url": "https://spartanswire.usatoday.com/feed/"
+    },
+    {
+      "name": "USA Today Tigers",
+      "team": "Tigers",
+      "url": "https://news.google.com/rss/search?q=site%3Ausatoday.com%2Fsports%2Fmlb+%22Detroit+Tigers%22&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "USA Today Pistons",
+      "team": "Pistons",
+      "url": "https://news.google.com/rss/search?q=site%3Ausatoday.com%2Fsports%2Fnba+%22Detroit+Pistons%22&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "USA Today Red Wings",
+      "team": "Red Wings",
+      "url": "https://news.google.com/rss/search?q=site%3Ausatoday.com%2Fsports%2Fnhl+%22Detroit+Red+Wings%22&hl=en-US&gl=US&ceid=US:en"
     }
   ],
   "teams": [
