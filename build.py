@@ -424,7 +424,7 @@ def write_advertise_page():
 .advertise-contact p{color:var(--muted);max-width:760px}
 </style></head><body>
 <header class="site-header"><a class="brand" href="../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
-<nav class="mast-nav"><a href="../">Home</a><a href="../#originals">Originals</a><a href="../#headlines">Headlines</a><a href="../#scores">Scoreboard</a><a href="../audio/">Audio</a><a href="../letters/">Letters</a><a href="../advertise/">Advertise</a><a href="../admin/">Newsroom</a></nav>
+<nav class="mast-nav"><a href="../">Home</a><a href="../#originals">Originals</a><a href="../#headlines">Headlines</a><a href="../#scores">Scoreboard</a><a href="../audio/">Audio</a><a href="../letters/">Letters to the Editor</a><a href="../advertise/">Advertise</a><a href="../admin/">Newsroom</a></nav>
 <main class="wrap">
 <section class="advertise-intro"><h1>Advertise &amp; Sponsor The Detroit Beat</h1><p>Connect your business or organization with an independent Michigan sports publication. The Detroit Beat welcomes partnerships that support local sports coverage and bring value to the communities and fans we serve.</p></section>
 <div class="section-heading"><h2>Ways to partner with us</h2><span>Advertising and sponsorship opportunities</span></div>
@@ -486,7 +486,7 @@ def write_letters_page():
 .letter-thanks h1{margin-top:0}
 </style></head><body>
 <header class="site-header"><a class="brand" href="../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
-<nav class="mast-nav"><a href="../">Home</a><a href="../#originals">Originals</a><a href="../#headlines">Headlines</a><a href="../#scores">Scoreboard</a><a href="../audio/">Audio</a><a href="./">Letters</a><a href="../advertise/">Advertise</a><a href="../admin/">Newsroom</a></nav>
+<nav class="mast-nav"><a href="../">Home</a><a href="../#originals">Originals</a><a href="../#headlines">Headlines</a><a href="../#scores">Scoreboard</a><a href="../audio/">Audio</a><a href="./">Letters to the Editor</a><a href="../advertise/">Advertise</a><a href="../admin/">Newsroom</a></nav>
 <main class="wrap">
 <section class="letters-intro"><h1>Letters to the Editor</h1><p>Got something to say about Detroit sports? We want to hear it. Celebrate a big win, question a coaching decision, sound off about your favorite team, or share what Michigan sports means to you. This is your space to join the conversation.</p></section>
 <div class="section-heading"><h2>Have your say</h2><span>Send a letter to The Detroit Beat</span></div>
