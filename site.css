@@ -108,3 +108,19 @@ a{color:inherit}a:hover{color:var(--red)}.site-header{background:var(--navy);col
   white-space:nowrap;
   border:0;
 }
+
+
+/* Team-colored Sports Wire filters */
+nav#filters button.filter-team{color:#fff;border-color:transparent;font-weight:800;transition:filter .15s ease,transform .15s ease}
+nav#filters button.filter-team:hover{filter:brightness(1.12)}
+nav#filters button.filter-team.on{filter:brightness(.86);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+nav#filters button.team-lions{background:#0076b6}
+nav#filters button.team-tigers{background:#0c2340}
+nav#filters button.team-pistons{background:#1d42ba}
+nav#filters button.team-red-wings{background:#ce1126}
+nav#filters button.team-clutch{background:#6a1b3a}
+nav#filters button.team-michigan{background:#ffcb05;color:#00274c}
+nav#filters button.team-msu{background:#18453b}
+nav#filters button.team-western{background:#6c4023}
+nav#filters button.team-central{background:#6a0032}
+nav#filters button.team-default{background:#c82032}
