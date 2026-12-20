@@ -16,7 +16,7 @@
 <div class="tabs" id="tabs"><button class="on" data-tab="news">Latest headlines</button><button data-tab="gameday">Game day</button></div>
 <div id="tab-news"><div class="section-heading" id="headlines"><h2>Michigan sports wire</h2><span>Headlines from around the state</span></div><nav id="filters">{{BUTTONS}}</nav><main class="news-grid" id="feed">{{CARDS}}</main></div>
 <section id="tab-gameday" class="gameday" hidden>{{GAMEDAY}}</section>
-</div><footer class="site-footer">Headlines link to their original publishers. Original articles are produced by The Detroit Beat. Updated {{UPDATED}}. · <a href="advertise/">Advertise &amp; Sponsor</a></footer>
+</div><footer class="site-footer">Headlines link to their original publishers. Original articles are produced by The Detroit Beat. Updated {{UPDATED}}. · <a href="advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer>
 <script>
 document.getElementById('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.card').forEach(function(c){c.style.display=(b.dataset.f==='All'||c.dataset.team===b.dataset.f)?'':'none'})});
 </script>
