@@ -450,7 +450,7 @@ def write_advertise_page():
 
 def render(items, articles):
     cards = "\n".join(f'''<article class="card" data-team="{esc(i['team'])}"><div class="meta"><span class="tag team-tag {team_tag_class(i['team'])}">{esc(i['team'])}</span><span>{esc(i['source'])} · {ago(i['ts'])}</span></div><h2><a href="{esc(i['link'])}" target="_blank" rel="noopener">{esc(i['title'])}</a></h2><p>{esc(i['blurb'])}</p></article>''' for i in items)
-    buttons = '<button class="on" data-f="All">All</button>' + "".join(f'<button data-f="{esc(t)}">{esc(t)}</button>' for t in CONFIG["teams"])
+    buttons = '<button class="on" data-f="All">All</button>' + "".join(f'<button class="filter-team {team_tag_class(t)}" data-f="{esc(t)}">{esc(t)}</button>' for t in CONFIG["teams"])
     scores_html = render_scores()
     gameday_html = render_gameday(CONFIG.get("radio", []))
     template = (ROOT / "template.html").read_text(encoding="utf-8")
