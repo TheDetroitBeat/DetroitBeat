@@ -258,7 +258,7 @@ def render_radio():
     for r in links:
         logo = f'<img class="radio-logo" src="{esc(r["logo"])}" alt="{esc(r["label"])} logo" loading="lazy">' if r.get("logo") else ""
         buttons.append(f'<a class="radio-btn" href="{esc(r["url"])}" target="_blank" rel="noopener">{logo}<span class="radio-copy"><b>{esc(r["label"])}</b><small>{esc(r["sub"])}</small></span></a>')
-    return f'<section class="radio"><h3>Listen &amp; watch live</h3>{"".join(buttons)}</section>'
+    return f'<section class="radio"><h3>Michigan Sports Radio</h3>{"".join(buttons)}</section>'
 
 
 def render_official_sources():
