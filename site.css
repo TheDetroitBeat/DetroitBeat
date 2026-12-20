@@ -124,3 +124,17 @@ nav#filters button.team-msu{background:#18453b}
 nav#filters button.team-western{background:#6c4023}
 nav#filters button.team-central{background:#6a0032}
 nav#filters button.team-default{background:#c82032}
+
+
+/* Team-colored labels on Sports Wire story cards */
+.tag.team-tag{background:#c82032;color:#fff}
+.tag.team-tag.team-lions{background:#0076b6;color:#fff}
+.tag.team-tag.team-tigers{background:#0c2340;color:#fff}
+.tag.team-tag.team-pistons{background:#1d42ba;color:#fff}
+.tag.team-tag.team-red-wings{background:#ce1126;color:#fff}
+.tag.team-tag.team-clutch{background:#6a1b3a;color:#fff}
+.tag.team-tag.team-michigan{background:#ffcb05;color:#00274c}
+.tag.team-tag.team-msu{background:#18453b;color:#fff}
+.tag.team-tag.team-western{background:#6c4023;color:#fff}
+.tag.team-tag.team-central{background:#6a0032;color:#fff}
+.tag.team-tag.team-default{background:#c82032;color:#fff}
