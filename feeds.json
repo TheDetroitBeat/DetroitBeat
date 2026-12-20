@@ -20,6 +20,7 @@
     {"name":"Yahoo Sports MLB","team":"Auto","url":"https://sports.yahoo.com/mlb/rss/"},
     {"name":"Yahoo Sports NBA","team":"Auto","url":"https://sports.yahoo.com/nba/rss/"},
     {"name":"Yahoo Sports NHL","team":"Auto","url":"https://sports.yahoo.com/nhl/rss/"},
+    {"name":"Yahoo Sports General News","team":"Auto","url":"https://sports.yahoo.com/general/news/rss/"},
     {"name":"MLive Sports","team":"Auto","url":"https://www.mlive.com/arc/outboundfeeds/rss/category/sports/?outputType=xml"},
     {"name":"Detroit Sports Nation","team":"Auto","url":"https://detroitsportsnation.com/feed"},
     {"name":"WMU Baseball","team":"Western Michigan","url":"https://wmubroncos.com/rss.aspx?path=baseball"},
