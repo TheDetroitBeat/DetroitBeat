@@ -496,7 +496,7 @@ def write_letters_page():
 <input type="hidden" name="_next" value="https://thedetroitbeat.com/letters/thanks.html">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="letter-name">Your name</label><input id="letter-name" name="Name" type="text" maxlength="100" autocomplete="name" required>
-<label for="letter-email">Email address</label><input id="letter-email" name="Email" type="email" maxlength="160" autocomplete="email" required><p class="letters-note">Your email address is for editorial follow-up only. It will not be published.</p>
+<label for="letter-email">Email address</label><input id="letter-email" name="email" type="email" maxlength="160" autocomplete="email" required><p class="letters-note">Your email address is for editorial follow-up only. It will not be published.</p>
 <label for="letter-topic">Team or topic</label><select id="letter-topic" name="Team or topic" required><option value="">Choose a team or topic</option><option>Detroit Lions</option><option>Detroit Tigers</option><option>Detroit Red Wings</option><option>Detroit Pistons</option><option>Detroit Clutch</option><option>Michigan Wolverines</option><option>Michigan State Spartans</option><option>Western Michigan</option><option>Central Michigan</option><option>Other Michigan sports</option></select>
 <label for="letter-subject">Subject</label><input id="letter-subject" name="Subject" type="text" maxlength="140" required>
 <label for="letter-body">Your letter</label><textarea id="letter-body" name="Letter" minlength="30" maxlength="10000" required placeholder="Tell us what’s on your mind..."></textarea>
