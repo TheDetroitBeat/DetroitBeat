@@ -197,7 +197,11 @@ def fetch_all():
             if ts < cutoff or link in seen_links:
                 continue
             summary = e.get("summary", "")
-            team = feed["team"] if feed["team"] != "Auto" else infer_team(title + " " + summary)
+            # Yahoo's broad feeds often mention a Michigan team only in passing.
+            # Require the actual headline to identify a covered team.
+            is_yahoo = feed["name"].startswith("Yahoo Sports")
+            match_text = title if is_yahoo else title + " " + summary
+            team = feed["team"] if feed["team"] != "Auto" else infer_team(match_text)
             if feed["team"] == "Auto" and not _is_relevant_auto(team, title, summary):
                 continue
 
