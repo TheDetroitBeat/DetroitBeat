@@ -479,3 +479,5 @@ if __name__ == "__main__":
     write_audio_page()
     write_advertise_page()
     print(f"Wrote {len(items)} aggregated stories and {len(articles)} original articles")
+
+# Rebuild trigger: publish latest team-colored labels.
