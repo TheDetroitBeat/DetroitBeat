@@ -11,12 +11,22 @@ var cache={};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function statMap(entry){var out={};(entry.stats||[]).forEach(function(s){out[s.name]=s.displayValue!=null?s.displayValue:(s.value!=null?s.value:"")});return out}
 function getGroups(data){
- var groups=[];
- (data.children||[]).forEach(function(group){
-  var entries=(group.standings&&group.standings.entries)||[];
-  if(entries.length)groups.push({name:group.name||group.abbreviation||"Standings",entries:entries});
- });
- if(!groups.length&&data.standings&&data.standings.entries)groups.push({name:"League standings",entries:data.standings.entries});
+ var groups=[],seen={};
+ function walk(node,conference,depth){
+  if(!node||typeof node!=="object")return;
+  var entries=(node.standings&&node.standings.entries)||[];
+  var kept=entries.filter(function(entry){
+   var id=entry.team&&entry.team.id;
+   if(id&&seen[id])return false;
+   if(id)seen[id]=true;
+   return true;
+  });
+  if(kept.length)groups.push({name:node.name||conference||"Standings",entries:kept});
+  (node.children||[]).forEach(function(child){
+   walk(child,depth===0?(child.name||""):conference,depth+1);
+  });
+ }
+ walk(data,"",0);
  return groups;
 }
 function render(key,data){
