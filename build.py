@@ -424,7 +424,7 @@ def write_advertise_page():
 .advertise-contact p{color:var(--muted);max-width:760px}
 </style></head><body>
 <header class="site-header"><a class="brand" href="../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
-<nav class="mast-nav"><a href="../">Home</a><a href="../#originals">Originals</a><a href="../#headlines">Headlines</a><a href="../#scores">Scoreboard</a><a href="../audio/">Audio</a><a href="../admin/">Newsroom</a></nav>
+<nav class="mast-nav"><a href="../">Home</a><a href="../#originals">Originals</a><a href="../#headlines">Headlines</a><a href="../#scores">Scoreboard</a><a href="../audio/">Audio</a><a href="../letters/">Letters</a><a href="../advertise/">Advertise</a><a href="../admin/">Newsroom</a></nav>
 <main class="wrap">
 <section class="advertise-intro"><h1>Advertise &amp; Sponsor The Detroit Beat</h1><p>Connect your business or organization with an independent Michigan sports publication. The Detroit Beat welcomes partnerships that support local sports coverage and bring value to the communities and fans we serve.</p></section>
 <div class="section-heading"><h2>Ways to partner with us</h2><span>Advertising and sponsorship opportunities</span></div>
@@ -465,6 +465,56 @@ def render(items, articles):
         .replace("{{ORIGINALS}}", originals).replace("{{UPDATED}}", updated))
 
 
+def write_letters_page():
+    page = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letters to the Editor | The Detroit Beat</title><meta name="description" content="Have something to say about Detroit and Michigan sports? Send The Detroit Beat a letter to the editor.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.letters-intro{background:var(--navy);color:#fff;border-left:5px solid var(--red);padding:22px;border-radius:8px;margin:22px 0 24px}
+.letters-intro h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.1;margin:0 0 10px}
+.letters-intro p{color:#d1d8e3;max-width:780px;margin:0;line-height:1.65}
+.letter-form{max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:clamp(16px,4vw,26px);margin:18px 0 28px}
+.letter-form label{display:block;font-weight:800;margin:15px 0 6px}
+.letter-form input,.letter-form select,.letter-form textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px}
+.letter-form textarea{min-height:210px;resize:vertical}
+.letter-form .consent{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.45;margin:18px 0}
+.letter-form .consent input{width:auto;margin-top:5px;flex:none}
+.letter-form button{background:var(--red);color:white;border:0;border-radius:6px;padding:12px 20px;font:inherit;font-weight:850;cursor:pointer}
+.letter-form button:hover{filter:brightness(1.08)}
+.letters-note{color:var(--muted);font-size:.88rem;max-width:760px}
+.letter-thanks{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:24px;margin:24px 0}
+.letter-thanks h1{margin-top:0}
+</style></head><body>
+<header class="site-header"><a class="brand" href="../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
+<nav class="mast-nav"><a href="../">Home</a><a href="../#originals">Originals</a><a href="../#headlines">Headlines</a><a href="../#scores">Scoreboard</a><a href="../audio/">Audio</a><a href="./">Letters</a><a href="../advertise/">Advertise</a><a href="../admin/">Newsroom</a></nav>
+<main class="wrap">
+<section class="letters-intro"><h1>Letters to the Editor</h1><p>Got something to say about Detroit sports? We want to hear it. Celebrate a big win, question a coaching decision, sound off about your favorite team, or share what Michigan sports means to you. This is your space to join the conversation.</p></section>
+<div class="section-heading"><h2>Have your say</h2><span>Send a letter to The Detroit Beat</span></div>
+<form class="letter-form" action="https://formsubmit.co/bwbdennis@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New Letter to the Editor - The Detroit Beat">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://thedetroitbeat.com/letters/thanks.html">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="letter-name">Your name</label><input id="letter-name" name="Name" type="text" maxlength="100" autocomplete="name" required>
+<label for="letter-email">Email address</label><input id="letter-email" name="Email" type="email" maxlength="160" autocomplete="email" required><p class="letters-note">Your email address is for editorial follow-up only. It will not be published.</p>
+<label for="letter-topic">Team or topic</label><select id="letter-topic" name="Team or topic" required><option value="">Choose a team or topic</option><option>Detroit Lions</option><option>Detroit Tigers</option><option>Detroit Red Wings</option><option>Detroit Pistons</option><option>Detroit Clutch</option><option>Michigan Wolverines</option><option>Michigan State Spartans</option><option>Western Michigan</option><option>Central Michigan</option><option>Other Michigan sports</option></select>
+<label for="letter-subject">Subject</label><input id="letter-subject" name="Subject" type="text" maxlength="140" required>
+<label for="letter-body">Your letter</label><textarea id="letter-body" name="Letter" minlength="30" maxlength="10000" required placeholder="Tell us what’s on your mind..."></textarea>
+<label class="consent"><input type="checkbox" name="Publication permission" value="I agree" required><span>I understand my letter will be reviewed before publication. I give The Detroit Beat permission to publish it and to make reasonable edits for length, spelling, and clarity. I understand publication is not guaranteed.</span></label>
+<button type="submit">Submit your letter</button>
+</form>
+<p class="letters-note">All submissions are reviewed by the editorial team and are not published automatically. We may decline letters containing threats, hate speech, personal attacks, private information, or material unrelated to the conversation. We may contact you using the email address provided to verify a submission or request clarification.</p>
+</main>
+<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer>
+</body></html>'''
+    folder = OUT / "letters"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(page, encoding="utf-8")
+    thanks = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thank You | The Detroit Beat</title><link rel="stylesheet" href="../assets/site.css"></head><body><header class="site-header"><a class="brand" href="../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header><main class="wrap"><section class="letter-thanks"><h1>Thanks for speaking up.</h1><p>Your letter has been submitted to The Detroit Beat for editorial review. We appreciate you being part of the conversation.</p><p><a href="../">Back to The Detroit Beat</a></p></section></main></body></html>'''
+    (folder / "thanks.html").write_text(thanks, encoding="utf-8")
+    print("Wrote Letters to the Editor page")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     (OUT / "assets").mkdir(exist_ok=True)
@@ -478,6 +528,7 @@ if __name__ == "__main__":
     write_article_pages(articles)
     write_audio_page()
     write_advertise_page()
+    write_letters_page()
     print(f"Wrote {len(items)} aggregated stories and {len(articles)} original articles")
 
 # Rebuild trigger: publish latest team-colored labels.
