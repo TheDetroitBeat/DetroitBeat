@@ -63,3 +63,18 @@ a{color:inherit}a:hover{color:var(--red)}.site-header{background:var(--navy);col
   .mast-nav{padding:0 8px}
   .mast-nav a{padding:12px 14px}
 }
+
+
+/* Make the stadium-turf banner visibly read as grass behind the existing logo. */
+.site-header{
+  background-color:#07160c;
+  background-image:
+    linear-gradient(180deg,rgba(3,12,7,.08) 0%,rgba(3,12,7,.38) 58%,rgba(3,12,7,.78) 100%),
+    repeating-linear-gradient(72deg,transparent 0 3px,rgba(93,145,69,.22) 3px 4px,transparent 4px 7px),
+    repeating-linear-gradient(104deg,rgba(119,157,83,.12) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(18deg,rgba(0,0,0,.28) 0 2px,transparent 2px 5px),
+    radial-gradient(ellipse at 50% 42%,#315b32 0%,#1d4025 42%,#0a1c10 100%);
+}
+.site-header .brand-image img{
+  mix-blend-mode:screen;
+}
