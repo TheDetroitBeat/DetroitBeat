@@ -310,7 +310,7 @@ def write_article_pages(articles):
 <title>{esc(article['title'])} | The Detroit Beat</title><meta name="description" content="{esc(article['excerpt'])}">
 <link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site-header"><a class="brand" href="../../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
 <main class="article-wrap"><a class="back-link" href="../../">← Back to The Detroit Beat</a><div class="article-kicker">{esc(article['team'])} / {esc(article['category'])}</div><h1>{esc(article['title'])}</h1><p class="article-byline">By {esc(author.get('name', 'The Detroit Beat Staff'))} · {esc(article['date'])}</p><article class="article-body">{article['body']}</article>
-<section class="author-box"><b>{esc(author.get('name', 'The Detroit Beat Staff'))}</b><p>{esc(author.get('bio', ''))}</p></section></main><footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../../advertise/">Advertise &amp; Sponsor</a></footer></body></html>'''
+<section class="author-box"><b>{esc(author.get('name', 'The Detroit Beat Staff'))}</b><p>{esc(author.get('bio', ''))}</p></section></main><footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../../advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer></body></html>'''
         (folder / "index.html").write_text(page, encoding="utf-8")
 
 
@@ -376,7 +376,7 @@ def write_audio_page():
 <main class="wrap"><section class="audio-intro"><div class="audio-title"><svg class="audio-radio" viewBox="0 0 100 72" role="img" aria-label="Vintage tabletop radio" xmlns="http://www.w3.org/2000/svg"><path d="M17 18L77 3" stroke="#e7b64a" stroke-width="3" stroke-linecap="round"/><rect x="7" y="19" width="86" height="48" rx="7" fill="#c82032" stroke="#e7b64a" stroke-width="2.5"/><rect x="13" y="25" width="42" height="34" rx="3" fill="#101b31" stroke="#e7b64a" stroke-width="1.5"/><path d="M18 31H50M18 35H50" stroke="#c7d0df" stroke-width="1.5" opacity=".8"/><circle cx="34" cy="47" r="8" fill="#172234" stroke="#e7b64a" stroke-width="2"/><circle cx="34" cy="47" r="2" fill="#e7b64a"/><circle cx="72" cy="36" r="9" fill="#101b31" stroke="#e7b64a" stroke-width="2"/><circle cx="72" cy="36" r="3" fill="#e7b64a"/><circle cx="72" cy="54" r="3" fill="#e7b64a"/><path d="M15 67V70M85 67V70" stroke="#e7b64a" stroke-width="3" stroke-linecap="round"/></svg><h1>The Detroit Beat Audio</h1></div><p>Detroit sports, in your ears. Quick updates, team reports, interviews, and commentary from around Michigan.</p></section>
 <div class="audio-types"><section class="audio-type"><b>Daily Update</b><p>A quick narrated rundown of the latest Detroit sports headlines.</p></section><section class="audio-type"><b>Team Reports</b><p>Short updates focused on the teams and programs you follow.</p></section><section class="audio-type"><b>The Beat Mic</b><p>Original commentary, interviews, reactions, and special reports.</p></section></div>
 <div class="section-heading"><h2>Latest audio</h2><span>New episodes will appear here</span></div><section class="audio-grid">{archive}</section></main>
-<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../advertise/">Advertise &amp; Sponsor</a></footer></body></html>'''
+<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer></body></html>'''
     folder = OUT / "audio"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(page, encoding="utf-8")
@@ -422,7 +422,7 @@ def write_advertise_page():
 <section class="advertise-note"><h2>Our commitment to readers</h2><p>Partnerships help support independent sports coverage, but they do not buy editorial control. Sponsored material is identified, and advertisers do not determine our reporting, opinions, or coverage decisions.</p></section>
 <section class="advertise-contact"><h2>Let's talk</h2><p>Every business and partnership is different. If you're interested in advertising, sponsoring a feature, or exploring a collaboration with The Detroit Beat, get in touch and let's talk about an opportunity that makes sense.</p><p><strong>The Detroit Beat</strong><br>Michigan sports. All day. Every day.</p></section>
 </main>
-<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="./">Advertise &amp; Sponsor</a></footer>
+<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="./">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer>
 </body></html>'''
     folder = OUT / "advertise"
     folder.mkdir(parents=True, exist_ok=True)
