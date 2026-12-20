@@ -49,6 +49,23 @@ TEAM_PATTERNS = [
 ]
 
 
+TEAM_TAG_CLASSES = {
+    "lions": "team-lions", "detroit lions": "team-lions",
+    "tigers": "team-tigers", "detroit tigers": "team-tigers",
+    "pistons": "team-pistons", "detroit pistons": "team-pistons",
+    "red wings": "team-red-wings", "detroit red wings": "team-red-wings",
+    "detroit clutch": "team-clutch", "clutch": "team-clutch",
+    "michigan": "team-michigan", "michigan football": "team-michigan", "michigan basketball": "team-michigan",
+    "michigan state": "team-msu", "msu": "team-msu", "msu football": "team-msu", "msu basketball": "team-msu",
+    "western michigan": "team-western", "central michigan": "team-central",
+}
+
+
+def team_tag_class(team):
+    """Return a stable CSS class for team-colored category labels."""
+    return TEAM_TAG_CLASSES.get(str(team or "").strip().lower(), "team-default")
+
+
 def infer_team(text):
     for team, pattern in TEAM_PATTERNS:
         if re.search(pattern, text, re.I):
@@ -294,7 +311,7 @@ def load_articles(authors):
 
 def article_card(article):
     return f'''<article class="original-card">
-      <div class="meta"><span class="tag">{esc(article['team'])}</span><span>{esc(article['category'])}</span></div>
+      <div class="meta"><span class="tag team-tag {team_tag_class(article['team'])}">{esc(article['team'])}</span><span>{esc(article['category'])}</span></div>
       <h3><a href="articles/{quote(article['slug'])}/">{esc(article['title'])}</a></h3>
       <p>{esc(article['excerpt'])}</p>
       <div class="byline">By {esc(article['author'].get('name', 'The Detroit Beat Staff'))} · {esc(article['date'])}</div>
@@ -309,7 +326,7 @@ def write_article_pages(articles):
         page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(article['title'])} | The Detroit Beat</title><meta name="description" content="{esc(article['excerpt'])}">
 <link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site-header"><a class="brand" href="../../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
-<main class="article-wrap"><a class="back-link" href="../../">← Back to The Detroit Beat</a><div class="article-kicker">{esc(article['team'])} / {esc(article['category'])}</div><h1>{esc(article['title'])}</h1><p class="article-byline">By {esc(author.get('name', 'The Detroit Beat Staff'))} · {esc(article['date'])}</p><article class="article-body">{article['body']}</article>
+<main class="article-wrap"><a class="back-link" href="../../">← Back to The Detroit Beat</a><div class="article-kicker team-tag {team_tag_class(article['team'])}">{esc(article['team'])} / {esc(article['category'])}</div><h1>{esc(article['title'])}</h1><p class="article-byline">By {esc(author.get('name', 'The Detroit Beat Staff'))} · {esc(article['date'])}</p><article class="article-body">{article['body']}</article>
 <section class="author-box"><b>{esc(author.get('name', 'The Detroit Beat Staff'))}</b><p>{esc(author.get('bio', ''))}</p></section></main><footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../../advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer></body></html>'''
         (folder / "index.html").write_text(page, encoding="utf-8")
 
@@ -432,7 +449,7 @@ def write_advertise_page():
 
 
 def render(items, articles):
-    cards = "\n".join(f'''<article class="card" data-team="{esc(i['team'])}"><div class="meta"><span class="tag">{esc(i['team'])}</span><span>{esc(i['source'])} · {ago(i['ts'])}</span></div><h2><a href="{esc(i['link'])}" target="_blank" rel="noopener">{esc(i['title'])}</a></h2><p>{esc(i['blurb'])}</p></article>''' for i in items)
+    cards = "\n".join(f'''<article class="card" data-team="{esc(i['team'])}"><div class="meta"><span class="tag team-tag {team_tag_class(i['team'])}">{esc(i['team'])}</span><span>{esc(i['source'])} · {ago(i['ts'])}</span></div><h2><a href="{esc(i['link'])}" target="_blank" rel="noopener">{esc(i['title'])}</a></h2><p>{esc(i['blurb'])}</p></article>''' for i in items)
     buttons = '<button class="on" data-f="All">All</button>' + "".join(f'<button data-f="{esc(t)}">{esc(t)}</button>' for t in CONFIG["teams"])
     scores_html = render_scores()
     gameday_html = render_gameday(CONFIG.get("radio", []))
