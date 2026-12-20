@@ -204,6 +204,21 @@
       "name": "WMU Women's Volleyball",
       "team": "Western Michigan",
       "url": "https://wmubroncos.com/rss.aspx?path=wvball"
+    },
+    {
+      "name": "USA Today Lions Wire",
+      "team": "Lions",
+      "url": "https://lionswire.usatoday.com/feed/"
+    },
+    {
+      "name": "USA Today Wolverines Wire",
+      "team": "Michigan",
+      "url": "https://wolverineswire.usatoday.com/feed/"
+    },
+    {
+      "name": "USA Today Spartans Wire",
+      "team": "Michigan State",
+      "url": "https://spartanswire.usatoday.com/feed/"
     }
   ],
   "teams": [
