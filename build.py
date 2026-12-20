@@ -310,7 +310,7 @@ def write_article_pages(articles):
 <title>{esc(article['title'])} | The Detroit Beat</title><meta name="description" content="{esc(article['excerpt'])}">
 <link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site-header"><a class="brand" href="../../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
 <main class="article-wrap"><a class="back-link" href="../../">← Back to The Detroit Beat</a><div class="article-kicker">{esc(article['team'])} / {esc(article['category'])}</div><h1>{esc(article['title'])}</h1><p class="article-byline">By {esc(author.get('name', 'The Detroit Beat Staff'))} · {esc(article['date'])}</p><article class="article-body">{article['body']}</article>
-<section class="author-box"><b>{esc(author.get('name', 'The Detroit Beat Staff'))}</b><p>{esc(author.get('bio', ''))}</p></section></main><footer class="site-footer">The Detroit Beat · Michigan sports, from every angle.</footer></body></html>'''
+<section class="author-box"><b>{esc(author.get('name', 'The Detroit Beat Staff'))}</b><p>{esc(author.get('bio', ''))}</p></section></main><footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../../advertise/">Advertise &amp; Sponsor</a></footer></body></html>'''
         (folder / "index.html").write_text(page, encoding="utf-8")
 
 
@@ -376,7 +376,7 @@ def write_audio_page():
 <main class="wrap"><section class="audio-intro"><div class="audio-title"><svg class="audio-radio" viewBox="0 0 100 72" role="img" aria-label="Vintage tabletop radio" xmlns="http://www.w3.org/2000/svg"><path d="M17 18L77 3" stroke="#e7b64a" stroke-width="3" stroke-linecap="round"/><rect x="7" y="19" width="86" height="48" rx="7" fill="#c82032" stroke="#e7b64a" stroke-width="2.5"/><rect x="13" y="25" width="42" height="34" rx="3" fill="#101b31" stroke="#e7b64a" stroke-width="1.5"/><path d="M18 31H50M18 35H50" stroke="#c7d0df" stroke-width="1.5" opacity=".8"/><circle cx="34" cy="47" r="8" fill="#172234" stroke="#e7b64a" stroke-width="2"/><circle cx="34" cy="47" r="2" fill="#e7b64a"/><circle cx="72" cy="36" r="9" fill="#101b31" stroke="#e7b64a" stroke-width="2"/><circle cx="72" cy="36" r="3" fill="#e7b64a"/><circle cx="72" cy="54" r="3" fill="#e7b64a"/><path d="M15 67V70M85 67V70" stroke="#e7b64a" stroke-width="3" stroke-linecap="round"/></svg><h1>The Detroit Beat Audio</h1></div><p>Detroit sports, in your ears. Quick updates, team reports, interviews, and commentary from around Michigan.</p></section>
 <div class="audio-types"><section class="audio-type"><b>Daily Update</b><p>A quick narrated rundown of the latest Detroit sports headlines.</p></section><section class="audio-type"><b>Team Reports</b><p>Short updates focused on the teams and programs you follow.</p></section><section class="audio-type"><b>The Beat Mic</b><p>Original commentary, interviews, reactions, and special reports.</p></section></div>
 <div class="section-heading"><h2>Latest audio</h2><span>New episodes will appear here</span></div><section class="audio-grid">{archive}</section></main>
-<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle.</footer></body></html>'''
+<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../advertise/">Advertise &amp; Sponsor</a></footer></body></html>'''
     folder = OUT / "audio"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(page, encoding="utf-8")
@@ -384,6 +384,50 @@ def write_audio_page():
     if source_audio.exists():
         shutil.copytree(source_audio, folder / "episodes", dirs_exist_ok=True)
     print(f"Wrote audio page with {len(episodes)} published episodes")
+
+
+
+def write_advertise_page():
+    page = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertise &amp; Sponsor | The Detroit Beat</title><meta name="description" content="Explore advertising, sponsorship, and partnership opportunities with The Detroit Beat.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.advertise-intro{background:var(--navy);color:#fff;border-left:5px solid var(--red);padding:22px;border-radius:8px;margin:22px 0 26px}
+.advertise-intro h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.1;margin:0 0 10px}
+.advertise-intro p{color:#d1d8e3;max-width:780px;margin:0;font-size:1rem;line-height:1.65}
+.opportunity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:18px 0 30px}
+.opportunity-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:18px}
+.opportunity-card h2{font-size:1.12rem;margin:0 0 8px}
+.opportunity-card p{color:var(--muted);margin:0;line-height:1.6}
+.advertise-note{background:var(--navy);color:#fff;border-radius:8px;padding:18px 20px;margin:24px 0}
+.advertise-note h2{font-size:1.15rem;margin:0 0 7px}
+.advertise-note p{color:#d1d8e3;margin:0;line-height:1.65}
+.advertise-contact{padding:8px 0 34px}
+.advertise-contact h2{font-size:1.25rem;margin-bottom:6px}
+.advertise-contact p{color:var(--muted);max-width:760px}
+</style></head><body>
+<header class="site-header"><a class="brand" href="../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
+<nav class="mast-nav"><a href="../">Home</a><a href="../#originals">Originals</a><a href="../#headlines">Headlines</a><a href="../#scores">Scoreboard</a><a href="../audio/">Audio</a><a href="../admin/">Newsroom</a></nav>
+<main class="wrap">
+<section class="advertise-intro"><h1>Advertise &amp; Sponsor The Detroit Beat</h1><p>Connect your business or organization with an independent Michigan sports publication. The Detroit Beat welcomes partnerships that support local sports coverage and bring value to the communities and fans we serve.</p></section>
+<div class="section-heading"><h2>Ways to partner with us</h2><span>Advertising and sponsorship opportunities</span></div>
+<section class="opportunity-grid">
+<article class="opportunity-card"><h2>Website Advertising</h2><p>Promote your business through advertising placements on The Detroit Beat website, helping introduce your brand to readers following Detroit and Michigan sports.</p></article>
+<article class="opportunity-card"><h2>Team &amp; Section Sponsorships</h2><p>Support coverage of a favorite team, sport, or recurring feature. Sponsorship recognition can be associated with the coverage your customers and fellow fans care about.</p></article>
+<article class="opportunity-card"><h2>Audio Sponsorships</h2><p>Partner with The Detroit Beat Audio through sponsor acknowledgements connected to daily updates, team reports, interviews, and special features.</p></article>
+<article class="opportunity-card"><h2>Sponsored Features</h2><p>Work with us on clearly identified sponsored content or business features that introduce your organization to our readers while keeping advertising distinct from independent reporting.</p></article>
+<article class="opportunity-card"><h2>Community Partnerships</h2><p>Explore collaborations around Michigan sports, local organizations, community events, and initiatives that bring fans and businesses together.</p></article>
+</section>
+<section class="advertise-note"><h2>Our commitment to readers</h2><p>Partnerships help support independent sports coverage, but they do not buy editorial control. Sponsored material is identified, and advertisers do not determine our reporting, opinions, or coverage decisions.</p></section>
+<section class="advertise-contact"><h2>Let's talk</h2><p>Every business and partnership is different. If you're interested in advertising, sponsoring a feature, or exploring a collaboration with The Detroit Beat, get in touch and let's talk about an opportunity that makes sense.</p><p><strong>The Detroit Beat</strong><br>Michigan sports. All day. Every day.</p></section>
+</main>
+<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="./">Advertise &amp; Sponsor</a></footer>
+</body></html>'''
+    folder = OUT / "advertise"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(page, encoding="utf-8")
+    print("Wrote Advertise & Sponsor page")
+
 
 
 def render(items, articles):
@@ -415,4 +459,5 @@ if __name__ == "__main__":
     (OUT / "index.html").write_text(render(items, articles), encoding="utf-8")
     write_article_pages(articles)
     write_audio_page()
+    write_advertise_page()
     print(f"Wrote {len(items)} aggregated stories and {len(articles)} original articles")
