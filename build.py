@@ -536,7 +536,7 @@ def write_standings_page():
 <p class="standings-source">Standings data provided by ESPN. Records and rankings may change as games are completed.</p>
 </main>
 <footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../letters/">Letters to the Editor</a> · <a href="../advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer>
-<script src="../assets/standings.js?v=1" defer></script>
+<script src="../assets/standings.js?v=2" defer></script>
 </body></html>'''
     folder = OUT / "standings"
     folder.mkdir(parents=True, exist_ok=True)
