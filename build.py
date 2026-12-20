@@ -254,8 +254,11 @@ def ago(ts):
 def render_radio():
     links = CONFIG.get("radio", [])
     if not links: return ""
-    buttons = "".join(f'<a class="radio-btn" href="{esc(r["url"])}" target="_blank" rel="noopener"><b>{esc(r["label"])}</b><small>{esc(r["sub"])}</small></a>' for r in links)
-    return f'<section class="radio"><h3>Listen &amp; watch live</h3>{buttons}</section>'
+    buttons = []
+    for r in links:
+        logo = f'<img class="radio-logo" src="{esc(r["logo"])}" alt="{esc(r["label"])} logo" loading="lazy">' if r.get("logo") else ""
+        buttons.append(f'<a class="radio-btn" href="{esc(r["url"])}" target="_blank" rel="noopener">{logo}<span class="radio-copy"><b>{esc(r["label"])}</b><small>{esc(r["sub"])}</small></span></a>')
+    return f'<section class="radio"><h3>Listen &amp; watch live</h3>{"".join(buttons)}</section>'
 
 
 def render_official_sources():
