@@ -548,6 +548,9 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     (OUT / "assets").mkdir(exist_ok=True)
     (OUT / "assets" / "site.css").write_text((ROOT / "site.css").read_text(encoding="utf-8"), encoding="utf-8")
+    standings_js = ROOT / "assets" / "standings.js"
+    if standings_js.exists():
+        shutil.copy2(standings_js, OUT / "assets" / "standings.js")
     if (ROOT / "admin").exists():
         shutil.copytree(ROOT / "admin", OUT / "admin", dirs_exist_ok=True)
     authors = load_authors()
