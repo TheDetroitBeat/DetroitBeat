@@ -29,8 +29,24 @@ function getGroups(data){
  walk(data,"",0);
  return groups;
 }
+function sortEntries(key,entries){
+ var primary=key==="nhl"?"points":"winPercent";
+ var secondary=key==="nhl"?"wins":"wins";
+ function raw(entry,name){
+  var stat=(entry.stats||[]).find(function(s){return s.name===name});
+  return stat&&stat.value!=null?Number(stat.value):0;
+ }
+ return entries.slice().sort(function(a,b){
+  var diff=raw(b,primary)-raw(a,primary);
+  if(diff)return diff;
+  diff=raw(b,secondary)-raw(a,secondary);
+  if(diff)return diff;
+  return 0;
+ });
+}
 function render(key,data){
  var cfg=leagues[key],groups=getGroups(data);
+ groups=groups.map(function(group){return {name:group.name,entries:sortEntries(key,group.entries)}});
  if(!groups.length){root.innerHTML='<div class="standings-empty">Standings are not available right now. Please check back shortly.</div>';return}
  root.innerHTML=groups.map(function(group){
   var rows=group.entries.map(function(entry){
