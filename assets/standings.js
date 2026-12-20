@@ -1,0 +1,44 @@
+(function(){
+"use strict";
+var leagues={
+ mlb:{sport:"baseball",name:"MLB",league:"mlb",columns:[["W","wins"],["L","losses"],["PCT","winPercent"],["GB","gamesBehind"],["RS","pointsFor"],["RA","pointsAgainst"]]},
+ nfl:{sport:"football",name:"NFL",league:"nfl",columns:[["W","wins"],["L","losses"],["T","ties"],["PCT","winPercent"],["PF","pointsFor"],["PA","pointsAgainst"]]},
+ nba:{sport:"basketball",name:"NBA",league:"nba",columns:[["W","wins"],["L","losses"],["PCT","winPercent"],["GB","gamesBehind"],["PPG","avgPointsFor"],["OPPG","avgPointsAgainst"]]},
+ nhl:{sport:"hockey",name:"NHL",league:"nhl",columns:[["GP","gamesPlayed"],["W","wins"],["L","losses"],["OTL","otLosses"],["PTS","points"],["PCT","winPercent"]]}
+};
+var root=document.getElementById("standings-content"),status=document.getElementById("standings-status"),buttons=document.querySelectorAll("[data-league]");
+var cache={};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function statMap(entry){var out={};(entry.stats||[]).forEach(function(s){out[s.name]=s.displayValue!=null?s.displayValue:(s.value!=null?s.value:"")});return out}
+function getGroups(data){
+ var groups=[];
+ (data.children||[]).forEach(function(group){
+  var entries=(group.standings&&group.standings.entries)||[];
+  if(entries.length)groups.push({name:group.name||group.abbreviation||"Standings",entries:entries});
+ });
+ if(!groups.length&&data.standings&&data.standings.entries)groups.push({name:"League standings",entries:data.standings.entries});
+ return groups;
+}
+function render(key,data){
+ var cfg=leagues[key],groups=getGroups(data);
+ if(!groups.length){root.innerHTML='<div class="standings-empty">Standings are not available right now. Please check back shortly.</div>';return}
+ root.innerHTML=groups.map(function(group){
+  var rows=group.entries.map(function(entry){
+   var team=entry.team||{},stats=statMap(entry),logo=(team.logos&&team.logos[0]&&team.logos[0].href)||"";
+   var cells=cfg.columns.map(function(col){var value=stats[col[1]];return "<td>"+esc(value==null||value===""?"—":value)+"</td>"}).join("");
+   return "<tr><td><div class='standings-team'>"+(logo?"<img src='"+esc(logo)+"' alt='' loading='lazy'>":"")+"<span>"+esc(team.displayName||team.name||"Team")+"</span></div></td>"+cells+"</tr>";
+  }).join("");
+  var heads="<th>Team</th>"+cfg.columns.map(function(c){return "<th>"+esc(c[0])+"</th>"}).join("");
+  return "<section class='standings-group'><h2>"+esc(group.name)+"</h2><div class='standings-table-wrap'><table class='standings-table'><thead><tr>"+heads+"</tr></thead><tbody>"+rows+"</tbody></table></div></section>";
+ }).join("");
+}
+function load(key){
+ buttons.forEach(function(b){b.classList.toggle("on",b.dataset.league===key)});
+ status.textContent="Loading "+leagues[key].name+" standings…";
+ if(cache[key]){render(key,cache[key]);status.textContent=leagues[key].name+" standings · Updated "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});return}
+ var cfg=leagues[key],url="https://site.api.espn.com/apis/v2/sports/"+cfg.sport+"/"+cfg.league+"/standings?level=3";
+ fetch(url).then(function(r){if(!r.ok)throw new Error("Request failed");return r.json()}).then(function(data){cache[key]=data;render(key,data);status.textContent=cfg.name+" standings · Updated "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}).catch(function(){root.innerHTML='<div class="standings-empty">We could not load the standings right now. Please refresh the page in a moment.</div>';status.textContent="Standings temporarily unavailable."});
+}
+buttons.forEach(function(b){b.addEventListener("click",function(){load(b.dataset.league)})});
+load("mlb");
+})();
