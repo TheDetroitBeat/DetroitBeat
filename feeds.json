@@ -232,36 +232,6 @@
       "logo": "https://d1mfnym05vcf33.cloudfront.net/audacyinc/2025/11/971.jpg"
     },
     {
-      "label": "Michigan Sports Network",
-      "sub": "Wolverines · WCSX 94.7 FM",
-      "url": "https://www.mgoblue.com/sports/2017/6/16/football-broadcast-information",
-      "teams": [
-        "Michigan Football",
-        "Michigan Basketball"
-      ],
-      "verb": "Listen"
-    },
-    {
-      "label": "Spartan Media Network",
-      "sub": "Michigan State · Listen live",
-      "url": "https://msuspartans.com/watch",
-      "teams": [
-        "MSU Football",
-        "MSU Basketball"
-      ],
-      "verb": "Listen"
-    },
-    {
-      "label": "Watch the Clutch",
-      "sub": "PWHL YouTube · The Spot Detroit 20",
-      "url": "https://www.thepwhl.com/en/teams/detroit-clutch/where-to-watch",
-      "teams": [
-        "Detroit Clutch"
-      ],
-      "verb": "Watch",
-      "gameday_label": "Watch: PWHL YouTube & The Spot"
-    },
-    {
       "label": "100.9 The Mitt",
       "sub": "Midland · Listen live",
       "url": "https://www.1009themitt.com/",
