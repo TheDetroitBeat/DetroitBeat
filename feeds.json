@@ -240,6 +240,15 @@
       ],
       "verb": "Listen",
       "logo": "https://static.wixstatic.com/media/cff9ed_f74018a0916c40da9c540db2fd216357~mv2.png/v1/fill/w_750%2Ch_225%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/The%20Mitt%20Secondary%20Maybe.png"
+    },
+    {
+      "label": "96.1 The Game",
+      "sub": "West Michigan · Listen live",
+      "url": "https://961thegame.iheart.com/",
+      "teams": [
+        "West Michigan"
+      ],
+      "verb": "Listen"
     }
   ],
   "official_sources": [
