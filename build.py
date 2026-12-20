@@ -314,6 +314,78 @@ def write_article_pages(articles):
         (folder / "index.html").write_text(page, encoding="utf-8")
 
 
+
+def load_audio_episodes():
+    path = ROOT / "content" / "audio.json"
+    if not path.exists():
+        return []
+    try:
+        episodes = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(episodes, list):
+            raise ValueError("content/audio.json must contain a JSON list")
+        valid = []
+        for episode in episodes:
+            if not isinstance(episode, dict) or not episode.get("title") or not episode.get("file"):
+                continue
+            filename = Path(str(episode["file"])).name
+            if filename != str(episode["file"]) or not filename.lower().endswith((".mp3", ".m4a", ".ogg", ".wav")):
+                continue
+            valid.append({**episode, "file": filename})
+        return sorted(valid, key=lambda e: str(e.get("date", "")), reverse=True)
+    except (json.JSONDecodeError, OSError, ValueError) as exc:
+        print(f"Could not load audio episodes: {exc}")
+        return []
+
+
+def write_audio_page():
+    episodes = load_audio_episodes()
+    cards = []
+    for episode in episodes:
+        category = esc(episode.get("category", "The Beat Mic"))
+        title = esc(episode["title"])
+        description = esc(episode.get("description", ""))
+        date = esc(episode.get("date", ""))
+        author = esc(episode.get("author", "The Detroit Beat"))
+        audio_file = quote(episode["file"])
+        cards.append(
+            f'<article class="original-card audio-card"><div class="meta"><span class="tag">{category}</span><span>{date}</span></div>'
+            f'<h2>{title}</h2><p>{description}</p><audio controls preload="none" src="episodes/{audio_file}">Your browser does not support audio playback.</audio>'
+            f'<div class="byline">{author}</div></article>'
+        )
+    archive = "".join(cards) or '<div class="audio-empty"><h2>First reports coming soon</h2><p>We are getting the microphones ready. Check back for quick Detroit sports updates, team reports, interviews, and original commentary.</p></div>'
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio | The Detroit Beat</title><meta name="description" content="Listen to Detroit sports updates, team reports, interviews, and original commentary from The Detroit Beat.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.audio-intro{{background:var(--navy);color:#fff;border-left:5px solid var(--red);padding:20px;border-radius:8px;margin:18px 0 24px}}
+.audio-intro h1{{margin:0 0 6px;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.1}}
+.audio-intro p{{margin:0;color:#c7d0df;max-width:700px}}
+.audio-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}}
+.audio-card h2{{font-size:1.15rem;margin:10px 0 5px}}
+.audio-card audio{{display:block;width:100%;margin-top:14px}}
+.audio-empty{{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:22px}}
+.audio-empty h2{{margin:0 0 6px;font-size:1.1rem}}
+.audio-empty p{{margin:0;color:var(--muted)}}
+.audio-types{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:18px 0 28px}}
+.audio-type{{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px}}
+.audio-type b{{display:block;margin-bottom:4px}}
+.audio-type p{{margin:0;color:var(--muted);font-size:.88rem}}
+</style></head><body>
+<header class="site-header"><a class="brand" href="../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
+<nav class="mast-nav"><a href="../">Home</a><a href="../#originals">Originals</a><a href="../#headlines">Headlines</a><a href="../#scores">Scoreboard</a><a href="./">Audio</a><a href="../admin/">Newsroom</a></nav>
+<main class="wrap"><section class="audio-intro"><h1>The Detroit Beat Audio</h1><p>Detroit sports, in your ears. Quick updates, team reports, interviews, and commentary from around Michigan.</p></section>
+<div class="audio-types"><section class="audio-type"><b>Daily Update</b><p>A quick narrated rundown of the latest Detroit sports headlines.</p></section><section class="audio-type"><b>Team Reports</b><p>Short updates focused on the teams and programs you follow.</p></section><section class="audio-type"><b>The Beat Mic</b><p>Original commentary, interviews, reactions, and special reports.</p></section></div>
+<div class="section-heading"><h2>Latest audio</h2><span>New episodes will appear here</span></div><section class="audio-grid">{archive}</section></main>
+<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle.</footer></body></html>'''
+    folder = OUT / "audio"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(page, encoding="utf-8")
+    source_audio = ROOT / "content" / "audio" / "episodes"
+    if source_audio.exists():
+        shutil.copytree(source_audio, folder / "episodes", dirs_exist_ok=True)
+    print(f"Wrote audio page with {len(episodes)} published episodes")
+
+
 def render(items, articles):
     cards = "\n".join(f'''<article class="card" data-team="{esc(i['team'])}"><div class="meta"><span class="tag">{esc(i['team'])}</span><span>{esc(i['source'])} · {ago(i['ts'])}</span></div><h2><a href="{esc(i['link'])}" target="_blank" rel="noopener">{esc(i['title'])}</a></h2><p>{esc(i['blurb'])}</p></article>''' for i in items)
     buttons = '<button class="on" data-f="All">All</button>' + "".join(f'<button data-f="{esc(t)}">{esc(t)}</button>' for t in CONFIG["teams"])
@@ -342,4 +414,5 @@ if __name__ == "__main__":
     items = fetch_all()
     (OUT / "index.html").write_text(render(items, articles), encoding="utf-8")
     write_article_pages(articles)
+    write_audio_page()
     print(f"Wrote {len(items)} aggregated stories and {len(articles)} original articles")
