@@ -5,7 +5,7 @@
   "max_age_days": 7,
   "feeds": [
     {"name":"Pride of Detroit","team":"Lions","url":"https://www.prideofdetroit.com/rss/index.xml"},
-    {"name":"Bless You Boys","team":"Tigers","url":"https://www.blessyoubo ys.com/rss/index.xml"},
+    {"name":"Bless You Boys","team":"Tigers","url":"https://www.blessyouboys.com/rss/index.xml"},
     {"name":"Detroit Bad Boys","team":"Pistons","url":"https://www.detroitbadboys.com/rss/index.xml"},
     {"name":"Winging It In Motown","team":"Red Wings","url":"https://www.wingingitinmotown.com/feed/"},
     {"name":"Maize n Brew","team":"Michigan","url":"https://www.maizenbrew.com/rss/index.xml"},
