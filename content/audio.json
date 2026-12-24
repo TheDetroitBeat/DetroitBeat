@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "title": "The Beat Mic: First Recording",
+    "file": "AudioTest.m4a",
+    "category": "The Beat Mic",
+    "date": "2026-12-24",
+    "author": "Dennis DuBay",
+    "description": "The first audio recording published by The Detroit Beat."
+  }
+]
