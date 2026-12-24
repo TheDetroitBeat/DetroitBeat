@@ -208,3 +208,23 @@ nav#filters button.team-default{background:#c82032}
 }
 .audio-original-card .share-button:hover,
 .audio-card .share-button:hover{background:var(--red);color:#fff}
+
+
+/* Compact social-logo share buttons */
+.share-button.share-icon{
+  width:36px;
+  height:34px;
+  padding:6px;
+  border-radius:6px;
+}
+.share-icon svg{display:block;width:19px;height:19px;fill:currentColor}
+.facebook-share{color:#1877f2}
+.x-share{color:var(--ink)}
+.threads-share{color:var(--ink)}
+.share-icon:hover{transform:translateY(-1px)}
+.audio-original-card .facebook-share,
+.audio-card .facebook-share{color:#72a9ff}
+.audio-original-card .x-share,
+.audio-card .x-share,
+.audio-original-card .threads-share,
+.audio-card .threads-share{color:#fff}
