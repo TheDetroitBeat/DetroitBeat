@@ -162,3 +162,10 @@ nav#filters button.team-default{background:#c82032}
 .standings-team span{min-width:150px}
 .standings-empty{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;color:var(--muted)}
 .standings-source{font-size:.76rem;color:var(--muted);margin:26px 0}
+
+
+/* Share controls for original reporting and audio */
+.share-tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:13px}
+.share-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:2px}
+.share-button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:6px 10px;font:700 .76rem/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;cursor:pointer}
+.share-button:hover{border-color:var(--red);color:var(--red)}
