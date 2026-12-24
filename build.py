@@ -309,19 +309,53 @@ def load_articles(authors):
             excerpt = str(meta.get("excerpt", "")).strip() or clean(re.sub(r"<[^>]+>", " ", post.content), 210)
             articles.append({"title": title, "slug": slug, "team": str(meta.get("team", "Michigan Sports")),
                 "category": str(meta.get("category", "Feature")), "date": str(meta.get("date", "")),
-                "excerpt": excerpt, "body": body, "author": author, "path": path})
+                "excerpt": excerpt, "body": body, "author": author, "image": str(meta.get("image", meta.get("social_image", ""))).strip(), "path": path})
         except Exception as exc:
             print(f"Skipping article {path}: {exc}")
     articles.sort(key=lambda a: a["date"], reverse=True)
     return articles
 
 
+
+def share_toolbar(title, url):
+    title_q = quote(str(title), safe="")
+    url_q = quote(str(url), safe="")
+    threads_q = quote(f"{title} {url}", safe="")
+    return (
+        f'<div class="share-tools" aria-label="Share this original work">'
+        f'<span class="share-label">Share</span>'
+        f'<a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u={url_q}" target="_blank" rel="noopener noreferrer">Facebook</a>'
+        f'<a class="share-button" href="https://www.threads.net/intent/post?text={threads_q}" target="_blank" rel="noopener noreferrer">Threads</a>'
+        f'<button class="share-button share-copy" type="button" data-copy-url="{esc(url)}">Copy link</button>'
+        f'</div>'
+    )
+
+
+def share_script():
+    return """<script>
+document.addEventListener('click',function(event){
+  var button=event.target.closest('[data-copy-url]');
+  if(!button)return;
+  var url=button.getAttribute('data-copy-url');
+  function copied(){
+    var old=button.textContent;button.textContent='Copied!';
+    window.setTimeout(function(){button.textContent=old},1600);
+  }
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(url).then(copied).catch(function(){window.prompt('Copy this link:',url)});
+  }else{window.prompt('Copy this link:',url)}
+});
+</script>"""
+
+
 def article_card(article):
+    article_url = f"https://thedetroitbeat.com/articles/{quote(article['slug'])}/"
     return f'''<article class="original-card">
       <div class="meta"><span class="tag team-tag {team_tag_class(article['team'])}">{esc(article['team'])}</span><span>{esc(article['category'])}</span></div>
       <h3><a href="articles/{quote(article['slug'])}/">{esc(article['title'])}</a></h3>
       <p>{esc(article['excerpt'])}</p>
       <div class="byline">By {esc(article['author'].get('name', 'The Detroit Beat Staff'))} · {esc(article['date'])}</div>
+      {share_toolbar(article['title'], article_url)}
     </article>'''
 
 def audio_original_card(episode):
@@ -346,11 +380,20 @@ def write_article_pages(articles):
         folder = OUT / "articles" / article["slug"]
         folder.mkdir(parents=True, exist_ok=True)
         author = article["author"]
+        article_url = f"https://thedetroitbeat.com/articles/{quote(article['slug'])}/"
+        image_path = article.get("image") or "/assets/IMG_1283.jpeg"
+        image_url = image_path if str(image_path).startswith(("http://", "https://")) else f"https://thedetroitbeat.com/{str(image_path).lstrip('/')}"
         page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(article['title'])} | The Detroit Beat</title><meta name="description" content="{esc(article['excerpt'])}">
+<link rel="canonical" href="{article_url}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="The Detroit Beat"><meta property="og:title" content="{esc(article['title'])}"><meta property="og:description" content="{esc(article['excerpt'])}"><meta property="og:url" content="{article_url}"><meta property="og:image" content="{esc(image_url)}">
+<meta property="article:published_time" content="{esc(article['date'])}"><meta property="article:author" content="{esc(author.get('name', 'The Detroit Beat Staff'))}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(article['title'])}"><meta name="twitter:description" content="{esc(article['excerpt'])}"><meta name="twitter:image" content="{esc(image_url)}">
 <link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site-header"><a class="brand" href="../../">THE DETROIT BEAT</a><div class="tagline">MICHIGAN SPORTS. ALL DAY. EVERY DAY.</div></header>
-<main class="article-wrap"><a class="back-link" href="../../">← Back to The Detroit Beat</a><div class="article-kicker team-tag {team_tag_class(article['team'])}">{esc(article['team'])} / {esc(article['category'])}</div><h1>{esc(article['title'])}</h1><p class="article-byline">By {esc(author.get('name', 'The Detroit Beat Staff'))} · {esc(article['date'])}</p><article class="article-body">{article['body']}</article>
-<section class="author-box"><b>{esc(author.get('name', 'The Detroit Beat Staff'))}</b><p>{esc(author.get('bio', ''))}</p></section></main><footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../../advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer></body></html>'''
+<main class="article-wrap"><a class="back-link" href="../../">← Back to The Detroit Beat</a><div class="article-kicker team-tag {team_tag_class(article['team'])}">{esc(article['team'])} / {esc(article['category'])}</div><h1>{esc(article['title'])}</h1><p class="article-byline">By {esc(author.get('name', 'The Detroit Beat Staff'))} · {esc(article['date'])}</p>
+{share_toolbar(article['title'], article_url)}
+<article class="article-body">{article['body']}</article>
+<section class="author-box"><b>{esc(author.get('name', 'The Detroit Beat Staff'))}</b><p>{esc(author.get('bio', ''))}</p></section></main><footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../../advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer>{share_script()}</body></html>'''
         (folder / "index.html").write_text(page, encoding="utf-8")
 
 
