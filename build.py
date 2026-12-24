@@ -365,13 +365,15 @@ def audio_original_card(episode):
     date = esc(episode.get("date", ""))
     author = esc(episode.get("author", "The Detroit Beat"))
     audio_file = quote(episode["file"])
+    audio_url = f"https://thedetroitbeat.com/audio/#{slugify(episode['title'])}"
     return (
         f'<article class="original-card audio-original-card">'
         f'<div class="meta"><span class="tag">{category}</span><span>Audio · {date}</span></div>'
         f'<h3><a href="audio/">{title}</a></h3>'
         f'<p>{description}</p>'
         f'<audio controls preload="none" style="display:block;width:100%;margin-top:12px" src="audio/episodes/{audio_file}">Your browser does not support audio playback.</audio>'
-        f'<div class="byline">By {author}</div></article>'
+        f'<div class="byline">By {author}</div>'
+        f'{share_toolbar(episode["title"], audio_url)}</article>'
     )
 
 
@@ -429,14 +431,18 @@ def write_audio_page():
         date = esc(episode.get("date", ""))
         author = esc(episode.get("author", "The Detroit Beat"))
         audio_file = quote(episode["file"])
+        audio_slug = slugify(episode["title"])
+        audio_url = f"https://thedetroitbeat.com/audio/#{audio_slug}"
         cards.append(
-            f'<article class="original-card audio-card"><div class="meta"><span class="tag">{category}</span><span>{date}</span></div>'
+            f'<article class="original-card audio-card" id="{audio_slug}"><div class="meta"><span class="tag">{category}</span><span>{date}</span></div>'
             f'<h2>{title}</h2><p>{description}</p><audio controls preload="none" src="episodes/{audio_file}">Your browser does not support audio playback.</audio>'
-            f'<div class="byline">{author}</div></article>'
+            f'<div class="byline">{author}</div>'
+            f'{share_toolbar(episode["title"], audio_url)}</article>'
         )
     archive = "".join(cards) or '<div class="audio-empty"><h2>First reports coming soon</h2><p>We are getting the microphones ready. Check back for quick Detroit sports updates, team reports, interviews, and original commentary.</p></div>'
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Audio | The Detroit Beat</title><meta name="description" content="Listen to Detroit sports updates, team reports, interviews, and original commentary from The Detroit Beat.">
+<link rel="canonical" href="https://thedetroitbeat.com/audio/"><meta property="og:type" content="website"><meta property="og:site_name" content="The Detroit Beat"><meta property="og:title" content="The Detroit Beat Audio"><meta property="og:description" content="Original Detroit sports updates, team reports, interviews, and commentary."><meta property="og:url" content="https://thedetroitbeat.com/audio/"><meta property="og:image" content="https://thedetroitbeat.com/assets/IMG_1283.jpeg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/site.css?v=audio-banner-2">
 <style>
 .audio-intro{{background:var(--navy);color:#fff;border-left:5px solid var(--red);padding:20px;border-radius:8px;margin:18px 0 24px}}
@@ -458,7 +464,7 @@ def write_audio_page():
 <main class="wrap"><section class="audio-intro"><div class="audio-title"><svg class="audio-radio" viewBox="0 0 100 72" role="img" aria-label="Vintage tabletop radio" xmlns="http://www.w3.org/2000/svg"><path d="M17 18L77 3" stroke="#e7b64a" stroke-width="3" stroke-linecap="round"/><rect x="7" y="19" width="86" height="48" rx="7" fill="#c82032" stroke="#e7b64a" stroke-width="2.5"/><rect x="13" y="25" width="42" height="34" rx="3" fill="#101b31" stroke="#e7b64a" stroke-width="1.5"/><path d="M18 31H50M18 35H50" stroke="#c7d0df" stroke-width="1.5" opacity=".8"/><circle cx="34" cy="47" r="8" fill="#172234" stroke="#e7b64a" stroke-width="2"/><circle cx="34" cy="47" r="2" fill="#e7b64a"/><circle cx="72" cy="36" r="9" fill="#101b31" stroke="#e7b64a" stroke-width="2"/><circle cx="72" cy="36" r="3" fill="#e7b64a"/><circle cx="72" cy="54" r="3" fill="#e7b64a"/><path d="M15 67V70M85 67V70" stroke="#e7b64a" stroke-width="3" stroke-linecap="round"/></svg><h1>The Detroit Beat Audio</h1></div><p>Detroit sports, in your ears. Quick updates, team reports, interviews, and commentary from around Michigan.</p></section>
 <div class="audio-types"><section class="audio-type"><b>Daily Update</b><p>A quick narrated rundown of the latest Detroit sports headlines.</p></section><section class="audio-type"><b>Team Reports</b><p>Short updates focused on the teams and programs you follow.</p></section><section class="audio-type"><b>The Daily Beat</b><p>Original commentary, interviews, reactions, and special reports.</p></section></div>
 <div class="section-heading"><h2>Latest audio</h2><span>New episodes will appear here</span></div><section class="audio-grid">{archive}</section></main>
-<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer></body></html>'''
+<footer class="site-footer">The Detroit Beat · Michigan sports, from every angle. · <a href="../advertise/">Advertise &amp; Sponsor</a> · TheDetroitBeat is powered by Strohs Beer, Koegel Hot Dogs and Better Made potato chips.</footer>{share_script()}</body></html>'''
     folder = OUT / "audio"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(page, encoding="utf-8")
