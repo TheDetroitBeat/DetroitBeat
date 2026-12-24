@@ -357,8 +357,7 @@ def write_article_pages(articles):
 
 def load_audio_episodes():
     path = ROOT / "content" / "audio.json"
-    if not path.exists():
-        return []
+    if not path.exists():        return []
     try:
         episodes = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(episodes, list):
@@ -395,7 +394,7 @@ def write_audio_page():
     archive = "".join(cards) or '<div class="audio-empty"><h2>First reports coming soon</h2><p>We are getting the microphones ready. Check back for quick Detroit sports updates, team reports, interviews, and original commentary.</p></div>'
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Audio | The Detroit Beat</title><meta name="description" content="Listen to Detroit sports updates, team reports, interviews, and original commentary from The Detroit Beat.">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=audio-banner-2">
 <style>
 .audio-intro{{background:var(--navy);color:#fff;border-left:5px solid var(--red);padding:20px;border-radius:8px;margin:18px 0 24px}}
 .audio-title{{display:flex;align-items:center;gap:15px;margin:0 0 8px}}\n.audio-radio{{width:76px;height:58px;flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}}\n.audio-intro h1{{margin:0;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.1}}\n@media(max-width:420px){{.audio-radio{{width:60px;height:46px}}.audio-title{{gap:11px}}}}
