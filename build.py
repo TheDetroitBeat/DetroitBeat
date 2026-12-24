@@ -529,7 +529,8 @@ def render(items, articles):
         .replace("{{OFFICIAL_SOURCES}}", render_official_sources())
         .replace("{{SCORES}}", scores_html).replace("{{GAMEDAY}}", gameday_html)
         .replace("{{CARDS}}", cards or '<p class="empty">No headlines found right now. Check back soon.</p>')
-        .replace("{{ORIGINALS}}", originals).replace("{{UPDATED}}", updated))
+        .replace("{{ORIGINALS}}", originals).replace("{{UPDATED}}", updated)
+        .replace("{{SHARE_SCRIPT}}", share_script()))
 
 
 def write_letters_page():
