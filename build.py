@@ -386,8 +386,8 @@ def write_article_pages(articles):
         folder.mkdir(parents=True, exist_ok=True)
         author = article["author"]
         article_url = f"https://thedetroitbeat.com/articles/{quote(article['slug'])}/"
-        image_path = article.get("image") or "/assets/IMG_1283.jpeg"
-        image_url = image_path if str(image_path).startswith(("http://", "https://")) else f"https://thedetroitbeat.com/{str(image_path).lstrip('/')}"
+        # Use the wide site masthead for social previews; article photos can be portrait-oriented and get badly cropped by social platforms.
+        image_url = "https://thedetroitbeat.com/detroit-beat-header.jpg?v=2"
         page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(article['title'])} | The Detroit Beat</title><meta name="description" content="{esc(article['excerpt'])}">
 <link rel="canonical" href="{article_url}">
@@ -445,7 +445,7 @@ def write_audio_page():
     archive = "".join(cards) or '<div class="audio-empty"><h2>First reports coming soon</h2><p>We are getting the microphones ready. Check back for quick Detroit sports updates, team reports, interviews, and original commentary.</p></div>'
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Audio | The Detroit Beat</title><meta name="description" content="Listen to Detroit sports updates, team reports, interviews, and original commentary from The Detroit Beat.">
-<link rel="canonical" href="https://thedetroitbeat.com/audio/"><meta property="og:type" content="website"><meta property="og:site_name" content="The Detroit Beat"><meta property="og:title" content="The Detroit Beat Audio"><meta property="og:description" content="Original Detroit sports updates, team reports, interviews, and commentary."><meta property="og:url" content="https://thedetroitbeat.com/audio/"><meta property="og:image" content="https://thedetroitbeat.com/assets/IMG_1283.jpeg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://thedetroitbeat.com/audio/"><meta property="og:type" content="website"><meta property="og:site_name" content="The Detroit Beat"><meta property="og:title" content="The Detroit Beat Audio"><meta property="og:description" content="Original Detroit sports updates, team reports, interviews, and commentary."><meta property="og:url" content="https://thedetroitbeat.com/audio/"><meta property="og:image" content="https://thedetroitbeat.com/detroit-beat-header.jpg?v=2"><meta property="og:image:alt" content="The Detroit Beat masthead"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://thedetroitbeat.com/detroit-beat-header.jpg?v=2">
 <link rel="stylesheet" href="../assets/site.css?v=audio-banner-2">
 <style>
 .audio-intro{{background:var(--navy);color:#fff;border-left:5px solid var(--red);padding:20px;border-radius:8px;margin:18px 0 24px}}
