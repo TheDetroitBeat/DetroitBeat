@@ -318,14 +318,17 @@ def load_articles(authors):
 
 
 def share_toolbar(title, url):
-    title_q = quote(str(title), safe="")
     url_q = quote(str(url), safe="")
     threads_q = quote(f"{title} {url}", safe="")
     return (
         f'<div class="share-tools" aria-label="Share this original work">'
         f'<span class="share-label">Share</span>'
-        f'<a class="share-button" href="https://www.facebook.com/sharer/sharer.php?u={url_q}" target="_blank" rel="noopener noreferrer">Facebook</a>'
-        f'<a class="share-button" href="https://www.threads.net/intent/post?text={threads_q}" target="_blank" rel="noopener noreferrer">Threads</a>'
+        f'<a class="share-button share-icon facebook-share" href="https://www.facebook.com/sharer/sharer.php?u={url_q}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.6v2H7v3.2h2.8V21h3.7z"/></svg></a>'
+        f'<a class="share-button share-icon x-share" href="https://twitter.com/intent/tweet?text={threads_q}" target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.1L5.7 22H2.5l7.3-8.4L1.9 2h6.5l4.5 6.6L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z"/></svg></a>'
+        f'<a class="share-button share-icon threads-share" href="https://www.threads.net/intent/post?text={threads_q}" target="_blank" rel="noopener noreferrer" aria-label="Share on Threads" title="Share on Threads">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.1c-5.5 0-9.1 3.8-9.1 9.8 0 6.1 3.6 10 9.1 10 4.8 0 8.1-2.8 8.1-7 0-3.4-2.1-5.5-5.4-5.5-2.5 0-4.2 1.3-4.2 3.4 0 1.7 1.2 2.8 3 2.8 1.4 0 2.6-.7 3.2-1.9.1.4.2.8.2 1.3 0 2.4-1.8 3.9-4.8 3.9-3.8 0-6.2-2.7-6.2-7 0-4.4 2.3-6.9 6.2-6.9 2.7 0 4.5 1.2 5.3 3.5l2.1-.8C18.3 4 15.8 2.1 12 2.1zm1.4 11.4c-.4.8-1.1 1.3-1.9 1.3-.6 0-1-.3-1-.9 0-.8.7-1.3 1.9-1.3.4 0 .8 0 1.2.1l-.2.8z"/></svg></a>'
         f'<button class="share-button share-copy" type="button" data-copy-url="{esc(url)}">Copy link</button>'
         f'</div>'
     )
