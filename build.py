@@ -324,6 +324,22 @@ def article_card(article):
       <div class="byline">By {esc(article['author'].get('name', 'The Detroit Beat Staff'))} · {esc(article['date'])}</div>
     </article>'''
 
+def audio_original_card(episode):
+    category = esc(episode.get("category", "The Beat Mic"))
+    title = esc(episode["title"])
+    description = esc(episode.get("description", ""))
+    date = esc(episode.get("date", ""))
+    author = esc(episode.get("author", "The Detroit Beat"))
+    audio_file = quote(episode["file"])
+    return (
+        f'<article class="original-card audio-original-card">'
+        f'<div class="meta"><span class="tag">{category}</span><span>Audio · {date}</span></div>'
+        f'<h3><a href="audio/">{title}</a></h3>'
+        f'<p>{description}</p>'
+        f'<audio controls preload="none" style="display:block;width:100%;margin-top:12px" src="audio/episodes/{audio_file}">Your browser does not support audio playback.</audio>'
+        f'<div class="byline">By {author}</div></article>'
+    )
+
 
 def write_article_pages(articles):
     for article in articles:
@@ -462,7 +478,9 @@ def render(items, articles):
     gameday_html = render_gameday(CONFIG.get("radio", []))
     template = (ROOT / "template.html").read_text(encoding="utf-8")
     updated = datetime.now(timezone.utc).strftime("%b %d, %Y %H:%M UTC")
-    originals = "".join(article_card(a) for a in articles) or '<p class="empty">Original reporting and commentary coming soon.</p>'
+    original_items = [(str(a.get("date", "")), article_card(a)) for a in articles]
+    original_items.extend((str(e.get("date", "")), audio_original_card(e)) for e in load_audio_episodes())
+    originals = "".join(card for _, card in sorted(original_items, key=lambda item: item[0], reverse=True)) or '<p class="empty">Original reporting and commentary coming soon.</p>'
     return (template.replace("{{TITLE}}", esc(CONFIG["site_title"]))
         .replace("{{TAGLINE}}", esc(CONFIG["tagline"]))
         .replace("{{BUTTONS}}", buttons).replace("{{RADIO}}", render_radio())
