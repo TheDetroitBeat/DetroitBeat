@@ -162,3 +162,24 @@ nav#filters button.team-default{background:#c82032}
 .standings-team span{min-width:150px}
 .standings-empty{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;color:var(--muted)}
 .standings-source{font-size:.76rem;color:var(--muted);margin:26px 0}
+
+
+/* The Beat Mic player uses the same stadium banner artwork as the homepage. */
+.audio-original-card,.audio-card{
+  background:linear-gradient(90deg,rgba(5,13,10,.94) 0%,rgba(5,13,10,.82) 58%,rgba(5,13,10,.58) 100%),url("IMG_1283.jpeg") center 42%/cover no-repeat;
+  border:1px solid rgba(231,182,74,.55);
+  border-top:4px solid var(--gold);
+  color:#fff;
+  box-shadow:0 5px 18px rgba(0,0,0,.16);
+}
+.audio-original-card h3 a,.audio-card h2{color:#fff}
+.audio-original-card p,.audio-card p{color:#e1e7e2}
+.audio-original-card .meta,.audio-card .meta,.audio-original-card .byline,.audio-card .byline{color:#d2d9d2}
+.audio-original-card .tag,.audio-card .tag{background:var(--red);color:#fff}
+.audio-original-card audio,.audio-card audio{
+  display:block;
+  width:100%;
+  margin-top:14px;
+  color-scheme:dark;
+  accent-color:var(--gold);
+}
