@@ -169,3 +169,57 @@ nav#filters button.team-default{background:#c82032}
 .share-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:2px}
 .share-button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:6px 10px;font:700 .76rem/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;cursor:pointer}
 .share-button:hover{border-color:var(--red);color:var(--red)}
+
+/* Detroit Beat Audio banner player — shared by the archive and homepage cards.
+   Keep this in the source stylesheet so every rebuild retains the treatment. */
+.audio-original-card,
+.audio-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#fff;
+  background:
+    linear-gradient(90deg,rgba(5,12,24,.94) 0%,rgba(5,12,24,.78) 52%,rgba(5,12,24,.45) 100%),
+    url("../audio/episodes/IMG_1304.jpeg") center 42%/cover no-repeat;
+  border:1px solid rgba(231,182,74,.7);
+  border-top:4px solid var(--gold);
+  box-shadow:0 5px 18px rgba(0,0,0,.22);
+}
+.audio-original-card p,
+.audio-card p,
+.audio-original-card .byline,
+.audio-card .byline{color:#f0eee8}
+.audio-original-card .meta,
+.audio-card .meta{color:#f0eee8}
+.audio-original-card .tag,
+.audio-card .tag{background:#c82032;color:#fff}
+.audio-original-card h3 a,
+.audio-card h2{color:#fff}
+.audio-original-card audio,
+.audio-card audio{
+  display:block;
+  width:100%;
+  margin-top:14px;
+  border-radius:8px;
+  color-scheme:dark;
+  accent-color:#e7b64a;
+}
+.audio-original-card .share-label,
+.audio-card .share-label{color:#f0eee8}
+.audio-original-card .share-button,
+.audio-card .share-button{
+  background:rgba(7,15,29,.88);
+  border-color:rgba(231,182,74,.55);
+  color:#fff;
+}
+.audio-original-card .share-button:hover,
+.audio-card .share-button:hover{
+  background:#c82032;
+  border-color:#e7b64a;
+  color:#fff;
+}
+@media(max-width:600px){
+  .audio-original-card,
+  .audio-card{background-position:center center}
+}
+
